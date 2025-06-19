@@ -1,0 +1,10 @@
+{
+  "/api/categories/route": "app/api/categories/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/charts/[id]/route": "app/api/charts/[id]/route.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/edit-chart/[id]/page": "app/edit-chart/[id]/page.js",
+  "/charts/page": "app/charts/page.js",
+  "/add-chart/page": "app/add-chart/page.js",
+  "/categories/page": "app/categories/page.js"
+}

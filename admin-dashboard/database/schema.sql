@@ -1,0 +1,53 @@
+CREATE DATABASE IF NOT EXISTS charts;
+
+USE charts;
+
+CREATE TABLE IF NOT EXISTS user (
+                                    id INT PRIMARY KEY AUTO_INCREMENT,
+                                    email VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    firstname VARCHAR(100),
+    lastname VARCHAR(100),
+    phoneNumber VARCHAR(20),
+    companyName VARCHAR(255),
+    address TEXT,
+    city VARCHAR(100),
+    country VARCHAR(100),
+    subscribed BOOLEAN,
+    role VARCHAR(50),
+    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE IF NOT EXISTS categories (
+                                          id INT PRIMARY KEY AUTO_INCREMENT,
+    slug VARCHAR(255),
+    name VARCHAR(255),
+    category_order INT,
+    active BOOLEAN,
+    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE IF NOT EXISTS charts (
+                                      id INT PRIMARY KEY AUTO_INCREMENT,
+    catId INT,
+    category VARCHAR(100),
+    title VARCHAR(255) NOT NULL,
+    smallDescription TEXT,
+    description TEXT,
+    isPremium BOOLEAN,
+    imageURL TEXT,
+    thumbURL TEXT,
+    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (catId) REFERENCES categories(id)
+    );
+
+CREATE TABLE IF NOT EXISTS tickers (
+                                       id INT PRIMARY KEY AUTO_INCREMENT,
+    label VARCHAR(255) NOT NULL,
+    value VARCHAR(50) NOT NULL,
+    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    );
