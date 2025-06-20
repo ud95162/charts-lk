@@ -1,6 +1,11 @@
 //api/charts/route.js
 import {getUserFromRequest} from "@/lib/utils/auth";
 import db from "@/lib/db";
+import { withCors, handleOptions } from "@/lib/cors";
+
+export async function OPTIONS() {
+    return handleOptions();
+}
 
 export async function POST(request) {
     try {
@@ -110,7 +115,7 @@ export async function GET(request) {
             values: dataValues,
         });
 
-        return new Response(
+        return withCors(new Response(
             JSON.stringify({
                 page,
                 limit,
@@ -122,12 +127,12 @@ export async function GET(request) {
                 status: 200,
                 headers: { "Content-Type": "application/json" },
             }
-        );
+        ));
 
     } catch (error) {
         console.error("Error fetching charts:", error);
         console.error("Stack trace:", error.stack);
-        return new Response(
+        return withCors(new Response(
             JSON.stringify({
                 message: "Internal Server Error",
                 error: process.env.NODE_ENV === 'development' ? error.message : undefined
@@ -136,6 +141,6 @@ export async function GET(request) {
                 status: 500,
                 headers: { "Content-Type": "application/json" },
             }
-        );
+        ));
     }
 }

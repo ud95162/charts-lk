@@ -1,5 +1,10 @@
 import {getUserFromRequest} from "@/lib/utils/auth";
 import db from "@/lib/db";
+import { withCors, handleOptions } from "@/lib/cors";
+
+export async function OPTIONS() {
+    return handleOptions();
+}
 
 export async function DELETE(request, { params }) {
     const { id } = params;
@@ -172,18 +177,18 @@ export async function GET(request, { params }) {
             });
         }
 
-        return new Response(JSON.stringify(result[0]), {
+        return withCors(new Response(JSON.stringify(result[0]), {
             status: 200,
             headers: { "Content-Type": "application/json" },
-        });
+        }));
     } catch (error) {
         console.error("Error fetching category:", error);
-        return new Response(
+        return withCors(new Response(
             JSON.stringify({ message: "Internal Server Error" }),
             {
                 status: 500,
                 headers: { "Content-Type": "application/json" },
             }
-        );
+        ));
     }
 }

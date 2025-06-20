@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
-import db from "/lib/db";
+import db from "@/lib/db";
 import bcrypt from "bcrypt";
+import { withCors, handleOptions } from "@/lib/cors";
+
+export async function OPTIONS() {
+    return handleOptions();
+}
 
 export async function POST(request) {
     try {
@@ -22,10 +27,10 @@ export async function POST(request) {
 
         // Validate required fields
         if (!email || !password || !firstname || !lastname) {
-            return NextResponse.json(
+            return withCors(NextResponse.json(
                 { error: "Required fields missing (email, password, firstname, lastname)" },
                 { status: 400 }
-            );
+            ));
         }
 
         // Check if email already exists
@@ -35,10 +40,10 @@ export async function POST(request) {
         });
 
         if (existingUser.length > 0) {
-            return NextResponse.json(
+            return withCors(NextResponse.json(
                 { error: "An account with this email already exists." },
                 { status: 409 }
-            );
+            ));
         }
 
         // Hash password
@@ -88,23 +93,23 @@ export async function POST(request) {
         const newUser = newUserQuery[0];
 
         if (!newUser) {
-            return NextResponse.json(
+            return withCors(NextResponse.json(
                 { error: "Failed to retrieve created user" },
                 { status: 500 }
-            );
+            ));
         }
 
         // Return success
-        return NextResponse.json({
+        return withCors(NextResponse.json({
             message: "User created successfully",
             user: newUser
-        }, { status: 201 });
+        }, { status: 201 }));
 
     } catch (error) {
         console.error("Error creating user:", error);
-        return NextResponse.json(
+        return withCors(NextResponse.json(
             { error: "Internal server error" },
             { status: 500 }
-        );
+        ));
     }
 }

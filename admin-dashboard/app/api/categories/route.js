@@ -1,6 +1,11 @@
 //api/categories/route.js
 import db from "@/lib/db";
 import {getUserFromRequest} from "@/lib/utils/auth";
+import { withCors, handleOptions } from "@/lib/cors";
+
+export async function OPTIONS() {
+    return handleOptions();
+}
 
 export async function POST(request) {
     try {
@@ -116,7 +121,7 @@ export async function GET(request) {
             values: dataValues,
         });
 
-        return new Response(
+        return withCors( new Response(
             JSON.stringify({
                 page,
                 limit,
@@ -128,15 +133,15 @@ export async function GET(request) {
                 status: 200,
                 headers: { "Content-Type": "application/json" },
             }
-        );
+        ));
     } catch (error) {
         console.error("Error fetching categories:", error);
-        return new Response(
+        return withCors(new Response(
             JSON.stringify({ message: "Internal Server Error" }),
             {
                 status: 500,
                 headers: { "Content-Type": "application/json" },
             }
-        );
+        ));
     }
 }
