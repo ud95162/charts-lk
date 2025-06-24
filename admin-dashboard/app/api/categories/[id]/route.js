@@ -171,10 +171,10 @@ export async function GET(request, { params }) {
         });
 
         if (result.length === 0) {
-            return new Response(JSON.stringify({ message: "Category not found." }), {
+            return withCors(new Response(JSON.stringify({ message: "Category not found." }), {
                 status: 404,
                 headers: { "Content-Type": "application/json" },
-            });
+            }));
         }
 
         return withCors(new Response(JSON.stringify(result[0]), {

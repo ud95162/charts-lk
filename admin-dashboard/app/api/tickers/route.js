@@ -44,7 +44,7 @@ export async function POST(request) {
 export async function GET() {
     try {
         const result = await db.executeQuery({
-            query: `SELECT * FROM tickers ORDER BY createdAt DESC`,
+            query: `SELECT * FROM tickers ORDER BY createdAt DESC `,
             values: []
         });
 

@@ -15,7 +15,7 @@ export async function POST(request) {
         }
 
         const user = await db.executeQuery({
-            query: `SELECT * FROM users  WHERE email = ?`,
+            query: `SELECT * FROM user  WHERE email = ?`,
             values: [req.email]
         });
 

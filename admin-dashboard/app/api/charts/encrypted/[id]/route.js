@@ -6,7 +6,7 @@ export async function OPTIONS() {
 }
 
 export async function GET(request, { params }) {
-    const { id } = params;
+    const { id } = await params;
 
     try {
         const result = await db.executeQuery({

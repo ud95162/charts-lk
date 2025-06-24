@@ -13,8 +13,11 @@ CREATE TABLE IF NOT EXISTS user (
     address TEXT,
     city VARCHAR(100),
     country VARCHAR(100),
-    subscribed BOOLEAN,
     role VARCHAR(50),
+    subsUpdateAt DATETIME,
+    renewAt DATETIME,
+    subsPlan ENUM('weekly', 'monthly', 'annually'),
+    subscribed BOOLEAN,
     createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
     updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     );

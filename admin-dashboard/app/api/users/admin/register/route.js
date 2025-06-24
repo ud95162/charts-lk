@@ -1,7 +1,7 @@
 //api/users/admin/register/routes.js
 import {NextResponse} from "next/server";
-import db from "/lib/db";
 import bcrypt from "bcrypt";
+import db from "@/lib/db";
 
 
 export async function POST(request) {
@@ -18,7 +18,7 @@ export async function POST(request) {
 
         // Check if email already exists
         const emailCheck = await db.executeQuery({
-            query: "SELECT id FROM users WHERE email = ?",
+            query: "SELECT id FROM user WHERE email = ?",
             values: [requestBody.email]
         });
 
@@ -35,7 +35,7 @@ export async function POST(request) {
 
         const result = await db.executeQuery({
             query: `
-                INSERT INTO users (
+                INSERT INTO user (
                                    email,
                                    password,
                                    role,
@@ -53,7 +53,7 @@ export async function POST(request) {
 
         // Get the newly created user
         const newUserQuery = await db.executeQuery({
-            query: "SELECT * FROM users WHERE id = ?",
+            query: "SELECT * FROM user WHERE id = ?",
             values: [result.insertId]
         });
 

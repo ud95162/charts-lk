@@ -22,16 +22,18 @@ export async function POST(request) {
             address,
             city,
             country,
-            subscribed = false, // default to false if not provided
+            subscribed = true,
+            subsPlan,
         } = requestBody;
 
         // Validate required fields
-        if (!email || !password || !firstname || !lastname) {
+        if (!email || !password || !firstname || !lastname || !subsPlan) {
             return withCors(NextResponse.json(
-                { error: "Required fields missing (email, password, firstname, lastname)" },
+                { error: "Required fields missing (email, password, firstname, lastname, subsPlan)" },
                 { status: 400 }
             ));
         }
+
 
         // Check if email already exists
         const existingUser = await db.executeQuery({
@@ -49,6 +51,20 @@ export async function POST(request) {
         // Hash password
         const hashedPassword = await bcrypt.hash(password, 8);
 
+        const subsUpdateAt = new Date();
+        let renewAt;
+
+        if(subsPlan === "weekly"){
+            renewAt = new Date(subsUpdateAt.getTime() + 7 * 24 * 60 * 60 * 1000);
+        }
+        if(subsPlan === "monthly"){
+            renewAt = new Date(subsUpdateAt.getTime() + 30 * 24 * 60 * 60 * 1000);
+        }
+        if(subsPlan === "annually"){
+            renewAt = new Date(subsUpdateAt.getTime() + 365 * 24 * 60 * 60 * 1000);
+        }
+
+
         // Insert new user
         const result = await db.executeQuery({
             query: `
@@ -63,11 +79,14 @@ export async function POST(request) {
                     city,
                     country,
                     subscribed,
+                    subsPlan,
+                    renewAt,
+                    subsUpdateAt,
                     role,
                     createdAt,
                     updatedAt
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
             `,
             values: [
                 email,
@@ -80,6 +99,9 @@ export async function POST(request) {
                 city || null,
                 country || null,
                 subscribed,
+                subsPlan,
+                renewAt,
+                subsUpdateAt,
                 "user"
             ],
         });
