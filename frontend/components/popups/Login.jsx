@@ -112,7 +112,7 @@ function Login({onClose, registerOpen}) {
     };
 
     return (
-        <div className="bg-white p-6 rounded-[8px] shadow-xl w-[400px]">
+        <div className="bg-white p-6 rounded-[8px] shadow-xl w-[360px] md:w-[400px]">
             <div className="flex flex-row justify-between items-center pl-[10px] pb-[12px]">
                 <Image
                     src={'/logo.png'}

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import Login from "@/components/popups/Login";
 import Register from "@/components/popups/Register";
+import SearchBar from "@/components/home/SearchBar";
 
 function Header() {
     const pathName = usePathname();
@@ -14,6 +15,7 @@ function Header() {
     const [showRegister, setShowRegister] = useState(false);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [user, setUser] = useState(null);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     // Check authentication status on component mount and when localStorage changes
     useEffect(() => {
@@ -64,11 +66,12 @@ function Header() {
         };
     }, []);
 
-    const HeaderNav = ({ text, path, isCurrent }) => {
+    const HeaderNav = ({ text, path, isCurrent, onClick }) => {
         return (
             <Link
                 href={path}
-                className={`poppins-font font-medium text-[16px] text-center ${isCurrent ? "text-[var(--color-secondary)]" : "text-white"}`}
+                className={`poppins-font font-medium text-[16px] md:text-center ${isCurrent ? "text-[var(--color-secondary)]" : "text-white"} hover:text-[var(--color-secondary)] transition-colors duration-300`}
+                onClick={onClick}
             >
                 {text}
             </Link>
@@ -76,13 +79,15 @@ function Header() {
     };
 
     const handleLoginClick = () => {
-        setShowRegister(false); // Close register if open
+        setShowRegister(false);
         setShowLogin(true);
+        setIsMobileMenuOpen(false);
     };
 
     const handleRegisterClick = () => {
-        setShowLogin(false); // Close login if open
+        setShowLogin(false);
         setShowRegister(true);
+        setIsMobileMenuOpen(false);
     };
 
     const handleCloseModals = () => {
@@ -92,31 +97,37 @@ function Header() {
 
     const handleLogout = () => {
         try {
-            // Clear authentication data
             localStorage.removeItem('authToken');
             localStorage.removeItem('username');
 
-            // Update state
             setIsAuthenticated(false);
             setUser(null);
 
-            // Dispatch custom event for logout
             window.dispatchEvent(new CustomEvent('authStateChanged', {
                 detail: { isAuthenticated: false, username: null }
             }));
 
-            // Redirect to home page
             router.push('/');
+            setIsMobileMenuOpen(false);
         } catch (error) {
             console.error('Error during logout:', error);
         }
     };
 
+    const toggleMobileMenu = () => {
+        setIsMobileMenuOpen(!isMobileMenuOpen);
+    };
+
+    const closeMobileMenu = () => {
+        setIsMobileMenuOpen(false);
+    };
+
     return (
         <>
             {/* Main Header */}
-            <div className="bg-[url('/Hero.svg')] bg-no-repeat bg-cover h-[150px] w-full fixed top-0 z-20">
-                <div className="flex flex-row justify-between items-center mx-[45px] py-[48px]">
+            <div className="md:bg-[#031422] h-fit w-full fixed top-0 z-20">
+                {/* Desktop Header */}
+                <div className="hidden md:flex flex-row justify-between items-center md:mx-[15px] lg:mx-[45px] py-[30px]">
                     <div onClick={() => router.push("/")} className="cursor-pointer">
                         <Image
                             src="/logo-dark.png"
@@ -125,23 +136,19 @@ function Header() {
                             height={42}
                         />
                     </div>
-                    <div className="flex flex-row items-center gap-[54px]">
+                    <div className="flex flex-row items-center gap-[24px] lg:gap-[54px]">
                         <HeaderNav text="Home" path="/" isCurrent={pathName === "/"} />
                         <HeaderNav text="About" path="/about" isCurrent={pathName === "/about"} />
                         <HeaderNav text="Research" path="/research" isCurrent={pathName === "/research"} />
                         <HeaderNav text="Contact" path="/contact" isCurrent={pathName === "/contact"} />
                     </div>
 
-                    {/* Conditional rendering based on authentication */}
-                    <div className="flex flex-row items-center gap-[48px]">
+                    <div className="flex flex-row items-center md:gap-2 lg:gap-[48px]">
                         {isAuthenticated ? (
                             <>
-                                {/* User greeting */}
-                                <div className="text-[14px] text-white poppins-font font-medium capitalize">
-                                    @{user}
-                                </div>
-
-                                {/* Logout button */}
+                                {/*<div className="text-[14px] text-white poppins-font font-medium capitalize">*/}
+                                {/*    @{user}*/}
+                                {/*</div>*/}
                                 <div
                                     className="text-[14px] text-white poppins-font font-medium border-1 border-white px-[20px] py-[10px] rounded-[6px] min-w-[100px] text-center cursor-pointer hover:bg-red-500 hover:border-red-500 transition-all duration-300 flex items-center justify-center gap-2"
                                     onClick={handleLogout}
@@ -166,9 +173,8 @@ function Header() {
                             </>
                         ) : (
                             <>
-                                {/* Login and Register buttons for non-authenticated users */}
                                 <div
-                                    className="text-[14px] text-white poppins-font font-medium border-1 border-white px-[20px] py-[10px] rounded-[6px] min-w-[100px] text-center cursor-pointer hover:bg-[var(--color-tertiary)] transition-all duration-500"
+                                    className="text-[14px] text-white poppins-font font-medium border-1 border-white px-[20px] py-[8px] rounded-[6px] min-w-[100px] text-center cursor-pointer hover:bg-[var(--color-tertiary)] transition-all duration-500"
                                     onClick={handleLoginClick}
                                 >
                                     Login
@@ -183,6 +189,137 @@ function Header() {
                         )}
                     </div>
                 </div>
+
+                {/* Mobile Header */}
+                <div className="md:hidden flex justify-between items-center px-4 py-4 h-[80px] bg-[#031422] z-50 w-full">
+
+                <div onClick={() => router.push("/")} className="cursor-pointer">
+                        <Image
+                            src="/logo-dark.png"
+                            alt="Charts.lk"
+                            width={100}
+                            height={32}
+                        />
+                    </div>
+
+                    <Image
+                        src={'/menu.png'}
+                        alt={'menu'}
+                        height={20}
+                        width={20}
+                        onClick={toggleMobileMenu}
+                    />
+                </div>
+            </div>
+
+            {/* Mobile Menu Overlay */}
+            {isMobileMenuOpen && (
+                <div
+                    className="md:hidden fixed inset-0 bg-black/70 z-950 transition-opacity duration-300"
+                    onClick={closeMobileMenu}
+                />
+            )}
+
+            {/* Mobile Menu */}
+            <div
+                className={`md:hidden fixed top-0 left-0 w-full h-fit bg-[#031422] z-1000 transform transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
+            >
+                {/* Mobile Menu Header */}
+                <div className="flex justify-between items-center px-4 py-4">
+                    <div onClick={() => { router.push("/"); closeMobileMenu(); }} className="cursor-pointer">
+                        <Image
+                            src="/logo-dark.png"
+                            alt="Charts.lk"
+                            width={100}
+                            height={32}
+                        />
+                    </div>
+                    <Image
+                        src={'/close-white.png'}
+                        alt={'close'}
+                        height={20}
+                        width={20}
+                        onClick={closeMobileMenu}
+                    />
+                </div>
+
+                <div className="p-[33px]">
+
+                    {/* Search Bar */}
+                    <SearchBar mobile={true}/>
+
+                    {/* Navigation Links */}
+                    <div className=" flex flex-col gap-[48px] justify-start text-start w-fit my-[40px]">
+                        <HeaderNav
+                            text="Home"
+                            path="/"
+                            isCurrent={pathName === "/"}
+                            onClick={closeMobileMenu}
+                        />
+                        <HeaderNav
+                            text="About"
+                            path="/about"
+                            isCurrent={pathName === "/about"}
+                            onClick={closeMobileMenu}
+                        />
+                        <HeaderNav
+                            text="Research"
+                            path="/research"
+                            isCurrent={pathName === "/research"}
+                            onClick={closeMobileMenu}
+                        />
+                        <HeaderNav
+                            text="Contact"
+                            path="/contact"
+                            isCurrent={pathName === "/contact"}
+                            onClick={closeMobileMenu}
+                        />
+                    </div>
+
+                    {/* Auth Section */}
+                    <div className=" py-6 mt-auto">
+                        {isAuthenticated ? (
+                            <div className=" flex flex-row items-center justify-between gap-5">
+                                <button
+                                    className="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition-colors duration-200 flex items-center justify-center gap-2"
+                                    onClick={handleLogout}
+                                >
+                                    <svg
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                        <polyline points="16,17 21,12 16,7"/>
+                                        <line x1="21" y1="12" x2="9" y2="12"/>
+                                    </svg>
+                                    Logout
+                                </button>
+                            </div>
+                        ) : (
+                            <div className=" flex flex-row items-center justify-between gap-5">
+                                <button
+                                    className="text-[14px] text-white poppins-font font-medium border-1 border-white px-[20px] py-[9px] rounded-[6px] w-full text-center cursor-pointer hover:bg-[var(--color-tertiary)] transition-all duration-500"
+                                    onClick={handleLoginClick}
+                                >
+                                    Login
+                                </button>
+                                <button
+                                    className="primary-button-full"
+                                    onClick={handleRegisterClick}
+                                >
+                                    Register
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
             </div>
 
             {/* Modal Overlay and Popups */}

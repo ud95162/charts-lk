@@ -54,3 +54,25 @@ CREATE TABLE IF NOT EXISTS tickers (
     createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
     updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     );
+
+
+SET GLOBAL event_scheduler = ON;
+
+CREATE EVENT IF NOT EXISTS auto_unsubscribe_expired_users
+ON SCHEDULE EVERY 1 MINUTE
+DO
+  UPDATE user
+  SET subscribed = FALSE
+  WHERE renewAt IS NOT NULL AND renewAt <= NOW() AND subscribed = TRUE;
+
+
+--   SELECT 
+--     EVENT_NAME,
+--     LAST_EXECUTED,
+--     STATUS,
+--     INTERVAL_VALUE,
+--     INTERVAL_FIELD
+-- FROM 
+--     information_schema.EVENTS
+-- WHERE 
+--     EVENT_SCHEMA = 'charts';

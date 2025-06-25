@@ -17,7 +17,8 @@ function About(props) {
                 "Former Director at Seylan Merchant Bank, Financial Brokers (2010 – 2017)",
                 "Former General Manager at Capital Alliance Financial Brokers (2007-10)",
                 "Former Assistant General Manager at First Capital Financial Brokers (2004-2007)"],
-            about:[]
+            about:[],
+            middle: true
         },
         {
             image:'/team-2.png',
@@ -37,7 +38,9 @@ function About(props) {
             points: ["MBA ( University of Bolton - UK)"],
             about:["Suhini Fernando demonstrates over 20-year history of multi-faceted" +
             " experience in Sri Lankan capital markets, comprising diversified expertise in financial services including, treasury, investment management and capital market strategy.",
-            "She currently operates as the Director/ Chief Executive Officer of Reliance Capital (Pvt) Ltd. An industry veteran, Suhini Fernando holds key board positions in a number of companies both within and external to Reliance Holdings (Pvt) Ltd."]
+            "She currently operates as the Director/ Chief Executive Officer of Reliance Capital" +
+            " (Pvt) Ltd. An industry veteran, Suhini Fernando holds key board positions in a number of companies both within and external to Reliance Holdings (Pvt) Ltd."],
+            middle: true
         },
         {
             image:'/team-4.png',
@@ -58,20 +61,23 @@ function About(props) {
             about:["Akila Hewage possesses over 12 years of experience in the IT industry with a" +
             " strong background in UI/UX designing, software development and system management.",
             "He is currently heading the mobile application division and also the managing the training and development of Centavo Pvt. Ltd."
-            ]
+            ],
+            middle: true
         },
     ]
 
     const TeamCard = ({member}) => {
         return (
-            <div className="flex flex-row gap-[24px]">
-                <div>
+            <div className="flex flex-col lg:flex-row gap-[24px] w-full md:w-fit mt-[32px]">
+                <div className={`${member.middle ? "mx-auto md:mx-0": ""}`}>
                     <Image
                         src={member.image}
                         alt={member.name}
                         width={194}
                         height={230}
+                        className="rounded-[8px] w-[194px]"
                     />
+
                     <div className="mt-[16px] poppins-font font-medium text-[14px]">
                         {member.name}
                     </div>
@@ -79,7 +85,7 @@ function About(props) {
                         {member.role}
                     </div>
                 </div>
-                <div>
+                <div className="w-full xl:w-[382px]">
                     <div>
                         <ul className="list-disc list-inside lato-font text-[10px] text-[#484848] leading-[26px]">
                             {member.points.map((point, index) => (
@@ -99,6 +105,8 @@ function About(props) {
             </div>
         );
     }
+
+
     return (
         <div>
             {/* Fixed bottom ticker */}
@@ -112,12 +120,13 @@ function About(props) {
                 <TickerCarousel/>
             </div>
 
-            <div className="mx-[64px] py-[24px]">
-                <div className="poppins-font capitalize font-medium text-[24px] text-[var(--footer-bottom-background)] text-center">
+            <div className="mx-[16px] md:mx-[64px] py-[24px] my-[18px] md:my-[50px]">
+                <div className="poppins-font capitalize font-medium text-[13px] md:text-[24px] text-[var(--footer-bottom-background)] text-center">
                     The Team
                 </div>
-                <div className="mt-[24px]">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <hr className="block md:hidden mt-[12px] text-[#C0C0C0]"/>
+                <div className="md:mt-[24px] mx-auto">
+                    <div className="grid grid-cols-1 md:grid-cols-2 md:gap-6 lg:justify-center xl:place-items-center">
                         {team.map((member, index) => (
                             <TeamCard member={member} key={index}/>
                         ))}

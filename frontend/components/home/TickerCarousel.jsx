@@ -76,7 +76,7 @@ function TickerCarousel() {
                         ))}
                     </div>
 
-                    {/* Duplicate for loop effect */}
+                    {/* Duplicate for seamless loop */}
                     <div className="ticker-items">
                         {tickerItems.map((item, i) => (
                             <div key={`item-dup-${i}`} className="flex items-center">
@@ -91,10 +91,12 @@ function TickerCarousel() {
             <style jsx>{`
                 .ticker-container {
                     overflow: hidden;
+                    width: 100%;
                 }
 
                 .ticker-content {
                     display: flex;
+                    width: fit-content;
                     animation: scroll 60s linear infinite;
                 }
 
@@ -102,19 +104,27 @@ function TickerCarousel() {
                     display: flex;
                     align-items: center;
                     flex-shrink: 0;
+                    width: fit-content;
                 }
 
                 @keyframes scroll {
                     0% {
-                        transform: translateX(100%);
+                        transform: translateX(0);
                     }
                     100% {
-                        transform: translateX(-100%);
+                        transform: translateX(-50%);
                     }
                 }
 
                 .ticker-container:hover .ticker-content {
                     animation-play-state: paused;
+                }
+
+                /* Ensure proper display on mobile */
+                @media (max-width: 768px) {
+                    .ticker-content {
+                        animation-duration: 45s; /* Slightly faster on mobile */
+                    }
                 }
             `}</style>
         </div>

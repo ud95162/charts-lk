@@ -174,7 +174,7 @@ function CreateAccount(props) {
 
 
     return (
-        <div className="mx-[64px] py-[32px]">
+        <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
             {/* Fixed bottom ticker */}
             <div style={{
                 position: 'fixed',
@@ -186,13 +186,13 @@ function CreateAccount(props) {
                 <TickerCarousel />
             </div>
 
-            <div className="poppins-font font-medium text-[24px] text-[var(--footer-bottom-background)] text-center">
+                <div className="poppins-font capitalize font-medium text-[13px] md:text-[24px] text-[var(--footer-bottom-background)] text-center">
                 Create an Account
             </div>
-            <hr className="mt-[16px] text-[#C0C0C0]"/>
+            <hr className="mt-[12px] md:mt-[16px] text-[#C0C0C0]"/>
 
-            <div className="flex flex-row mx-[64px] justify-between mt-[48px] mb-7">
-                <div>
+            <div className="mx-auto flex flex-col lg:flex-row xl:mx-[64px] lg:justify-around mt-[24px] lg:mt-[48px] mb-7 " >
+                <div className='w-fit mx-auto lg:mx-0'>
                     <div>
                         <Image
                             src={"/logo.png"}
@@ -202,22 +202,21 @@ function CreateAccount(props) {
                             className="min-w-[194px] min-h-[58px] block"
                         />
                     </div>
-                    <div className="uppercase mt-[64px] poppins-font font-medium text-[16px]">Pay to get access to all charts</div>
-                    <div className="mt-[15px] text-[#AAAAAA] poppins-font">You will be charged monthly</div>
+                    <div className="uppercase mt-[24px] lg:mt-[64px] poppins-font font-medium text-[14px] lg:text-[16px]">Pay to get access to all charts</div>
+                    <div className="mt-1 lg:mt-[15px] text-[#AAAAAA] poppins-font text-[14px] lg:text-[16px]">You will be charged monthly</div>
                 </div>
 
-                <div className="w-[345px]">
+                <div className="mx-auto lg:mx-0 mt-[32px] lg:mt-0 w-full md:w-[345px]">
                     <label className="block text-[13px] font-regular text-black mb-[8px] poppins-font">
                         Name
                     </label>
-                    <div className="flex flex-row gap-[24px] mb-[16px]">
+                    <div className="flex flex-row gap-1 md:gap-[24px] mb-[16px]">
                         <input
                             type="text"
                             placeholder="enter first name"
                             value={formData.firstName}
                             onChange={(e) => handleInputChange('firstName', e.target.value)}
                             autoComplete="off"
-                            autoFill="off"
                             className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font ${
                                 errors.firstName ? 'focus:ring-red-500 ring-2 ring-red-500' : 'focus:ring-[var(--color-secondary)]'
                             }`}
@@ -228,7 +227,6 @@ function CreateAccount(props) {
                             value={formData.lastName}
                             onChange={(e) => handleInputChange('lastName', e.target.value)}
                             autoComplete="off"
-                            autoFill="off"
                             className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font ${
                                 errors.lastName ? 'focus:ring-red-500 ring-2 ring-red-500' : 'focus:ring-[var(--color-secondary)]'
                             }`}
@@ -244,7 +242,6 @@ function CreateAccount(props) {
                         value={formData.phoneNumber}
                         onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
                         autoComplete="off"
-                        autoFill="off"
                         className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font mb-[16px] ${
                             errors.phoneNumber ? 'focus:ring-red-500 ring-2 ring-red-500' : 'focus:ring-[var(--color-secondary)]'
                         }`}
@@ -259,12 +256,11 @@ function CreateAccount(props) {
                         value={formData.companyName}
                         onChange={(e) => handleInputChange('companyName', e.target.value)}
                         autoComplete="off"
-                        autoFill="off"
                         className="w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font focus:ring-[var(--color-secondary)]"
                     />
                 </div>
 
-                <div className="w-[345px]">
+                <div className="mx-auto lg:mx-0 w-full md:w-[345px] mt-[24px] lg:mt-0">
                     <label className="block text-[13px] font-regular text-black mb-[8px] poppins-font">
                         Address
                     </label>
@@ -274,7 +270,6 @@ function CreateAccount(props) {
                         value={formData.address}
                         onChange={(e) => handleInputChange('address', e.target.value)}
                         autoComplete="off"
-                        autoFill="off"
                         className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font mb-[16px] ${
                             errors.address ? 'focus:ring-red-500 ring-2 ring-red-500' : 'focus:ring-[var(--color-secondary)]'
                         }`}
@@ -283,14 +278,13 @@ function CreateAccount(props) {
                     <label className="block text-[13px] font-regular text-black mb-[8px] poppins-font">
                         City & Country
                     </label>
-                    <div className="flex flex-row gap-[24px] mb-[32px]">
+                    <div className="flex flex-row gap-1 md:gap-[24px] mb-[32px]">
                         <input
                             type="text"
                             placeholder="enter city"
                             value={formData.city}
                             onChange={(e) => handleInputChange('city', e.target.value)}
                             autoComplete="off"
-                            autoFill="off"
                             className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font ${
                                 errors.city ? 'focus:ring-red-500 ring-2 ring-red-500' : 'focus:ring-[var(--color-secondary)]'
                             }`}

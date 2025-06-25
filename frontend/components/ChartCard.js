@@ -11,8 +11,8 @@ function ChartCard({chart}) {
     });
 
     return (
-        <div className="mx-auto w-[360px] mb-10">
-            <div className="pl-4 poppins-font font-medium text-[16px] text-[var(--color-secondary)] break-words mb-[16px]">
+        <div className="mx-auto w-[289px] md:w-[360px] mb-10">
+            <div className="capitalize pl-4 poppins-font font-medium text-[12px] md:text-[16px] text-[var(--color-secondary)] break-words mb-[14px] md:mb-[16px]">
                 {chart.category}
             </div>
             <Image
@@ -21,11 +21,11 @@ function ChartCard({chart}) {
                 width={360}
                 height={219}
             />
-            <div className="mt-[24px] lato-font font-regular text-[16px] leading-[26px] mb-[16px] text-[#484848]">
+            <div className="mt-[16px] md:mt-[24px] lato-font font-regular text-[12px] leading-[24px] md:text-[16px] md:leading-[26px] mb-[16px] text-[#484848]">
                 {chart.title}
             </div>
-            <div className="flex flex-row justify-between items-center">
-                <div className="poppins-font font-semibold text-[14px] ">
+            <div className="flex flex-row justify-between items-end">
+                <div className="poppins-font font-semibold text-[10px] md:text-[14px] ">
                     {formattedDate}
                 </div>
                 <div

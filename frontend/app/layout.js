@@ -31,7 +31,7 @@ export default function RootLayout({ children }) {
             suppressHydrationWarning={true}
             className={`${inter.variable} ${roboto.variable} ${poppins.variable} ${robotoCondensed.variable}`}
         >
-        <body className="font-sans antialiased">
+        <body className="font-sans antialiased m-0">
         <Toaster
             position="top-right"
             toastOptions={{
@@ -56,7 +56,7 @@ export default function RootLayout({ children }) {
             }}
         />
         <Header/>
-        <div className="mt-[150px]">
+        <div className="mt-[80px] md:mt-[110px]">
             {children}
         </div>
         <Footer/>

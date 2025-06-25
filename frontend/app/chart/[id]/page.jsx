@@ -40,6 +40,7 @@ function ChartPage({params}) {
         const data = json.user;
         if (response.ok) {
             setIsSubscribed(data.subscribed)
+            console.log("User data:", data);
         } else {
             console.error("Failed to fetch user");
         }
@@ -128,7 +129,7 @@ function ChartPage({params}) {
             </div>
 
             {loading ? (
-                    <div className="mx-[70px] py-[45px]">
+                    <div className="mx-[16px] md:mx-[70px] py-[45px]">
                         <div className="flex items-center justify-center">
                             <div className="spinner-border text-primary" role="status">
                                 <span className="visually-hidden">Loading...</span>
@@ -136,32 +137,41 @@ function ChartPage({params}) {
                         </div>
                     </div>
                 ) :
-                (<div className="mx-[70px] py-[45px]">
-                        <div className="poppins-font font-medium text-[24px]">
+                (<div className="mx-[16px] lg:mx-[70px] py-[18px] md:py-[45px]">
+                        <div className="first-letter:uppercase lowercase poppins-font font-medium text-[13px] md:text-[24px]">
                             {chart.title}
                         </div>
-                        <hr className="mt-[16px] text-[#C0C0C0]"/>
+                        <hr className="mt-[12px] md:mt-[16px] text-[#C0C0C0]"/>
 
-                        <div className="mt-[16px] flex flex-row justify-start gap-[24px]">
+                        <div className="mt-[12px] md:mt-[16px] flex flex-row justify-start items-end gap-[24px]">
                             <div
-                                className="pl-4 poppins-font font-medium text-[16px] text-[var(--color-secondary)] break-words">
+                                className="capitalize pl-4 poppins-font font-medium text-[12px] md:text-[16px] text-[var(--color-secondary)] break-words">
                                 {chart.category}
                             </div>
                             <div
-                                className="poppins-font font-medium text-[14px] text-[var(--footer-bottom-background)]">
+                                className="poppins-font font-medium text-[10px] md:text-[14px] text-[var(--footer-bottom-background)]">
                                 {formattedDate}
                             </div>
                         </div>
 
-                        <div className="mt-[24px] flex flex-row justify-between gap-20">
-                            <div className="relative flex-shrink-0">
+                        <div className="mt-[24px] flex flex-col xl:flex-row justify-between gap-[24px] xl:gap-20">
+                            <div className="relative w-full xl:min-w-[493px]">
                                 <Image
                                     src={chart.imageURL}
                                     alt={chart.title}
                                     width={493}
                                     height={300}
-                                    className="rounded-[8px] w-full max-w-[493px]"
+                                    className="hidden xl:block rounded-[8px] w-full max-w-[493px]"
                                 />
+
+                                    <Image
+                                        src={chart.imageURL}
+                                        alt={chart.title}
+                                        layout="responsive"
+                                        width={360}
+                                        height={240}
+                                        className="block xl:hidden rounded-[8px]"
+                                    />
 
                                 {!isSubscribed && (
                                     <div
@@ -171,20 +181,20 @@ function ChartPage({params}) {
 
                             <div className="flex flex-col">
                                 <div
-                                    className="lato-font font-regular text-[16px] break-words leading-[26px] line-clamp-2 overflow-hidden"
+                                    className="lato-font font-regular text-[11px] md:text-[16px] break-words leading-[18px] md:leading-[26px] line-clamp-2 overflow-hidden"
                                 >
                                     {chart.smallDescription}
                                 </div>
 
                                 {isSubscribed ? (
                                     <div
-                                        className="lato-font font-regular text-[16px] break-words leading-[26px] mt-[16px] overflow-hidden"
+                                        className="lato-font font-regular text-[11px] md:text-[16px] break-words leading-[18px] md:leading-[26px] mt-[16px] overflow-hidden"
                                         dangerouslySetInnerHTML={{__html: decryptText(chart.description)}}
                                     />
                                 ) : (
                                     <div className="relative">
                                         <div
-                                            className="lato-font font-regular text-[16px] mt-[16px] leading-[26px]">
+                                            className="lato-font font-regular text-[11px] md:text-[16px] mt-[16px] leading-[18px] md:leading-[26px]">
                                             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
                                             do
                                             eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -215,15 +225,15 @@ function ChartPage({params}) {
 
                                         {/* Blurred overlay */}
                                         <div
-                                            className="absolute inset-0 bg-white/10 bg-opacity-60 backdrop-blur-sm rounded-[4px] pointer-events-none"></div>
+                                            className="absolute inset-0 bg-white/10 bg-opacity-10 backdrop-blur-sm rounded-[4px] pointer-events-none"></div>
                                     </div>
                                 )}
 
                                 {!isSubscribed && (
                                     <div
-                                        className="flex flex-row gap-10 justify-between items-center mt-[28px]">
+                                        className="flex flex-row gap-[12px] md:gap-10 justify-between items-center mt-[28px]">
                                         <div
-                                            className="poppins-font font-medium text-[18px] text-[var(--footer-bottom-background)] break-words">
+                                            className="poppins-font font-medium text-[11px] md:text-[18px] text-[var(--footer-bottom-background)] break-words">
                                             To read exclusive analytical charts be a member by
                                             subscribing
                                         </div>

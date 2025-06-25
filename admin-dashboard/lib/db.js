@@ -47,6 +47,8 @@ const pool = mysql.createPool({
     connectTimeout: 30000, // Safe alternative to acquireTimeout
     enableKeepAlive: true,
     keepAliveInitialDelay: 0,
+    dateStrings: true,
+
 });
 
 // Connection tracking for leak detection

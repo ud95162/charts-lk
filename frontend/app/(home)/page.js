@@ -1,6 +1,6 @@
 "use client"
 import TickerCarousel from "@/components/home/TickerCarousel";
-import { useEffect, useState } from "react";
+import React, {useEffect, useRef, useState} from "react";
 import SearchBar from "@/components/home/SearchBar";
 import Image from "next/image";
 import ChartCard from "@/components/ChartCard";
@@ -15,15 +15,16 @@ export default function Home() {
   const [currentChartIndex, setCurrentChartIndex] = useState(0);
   const router = useRouter();
 
+  const chartDisplayRef = useRef(null);
+
   const fetchLatestChart = async () => {
     try {
-      const response = await fetch(`${baseUrl}/api/charts/encrypted?page=1&limit=20`);
+      const response = await fetch(`${baseUrl}/api/charts/encrypted?page=1&limit=10`);
       const data = await response.json();
       const chartsData = data.data;
       if (response.ok) {
         setCharts(chartsData);
         setLatestCharts(chartsData.slice(0, 4));
-        setRecentCharts(chartsData.slice(4));
       } else {
         console.error("Failed to fetch latest chart");
       }
@@ -50,25 +51,47 @@ export default function Home() {
     setCurrentChartIndex(index);
   };
 
-  // New function to handle chart selection from LatestTopicCard
+  // Updated function to handle chart selection from LatestTopicCard
   const handleChartSelect = (selectedChart) => {
-    const chartIndex = latestCharts.findIndex(chart => chart === selectedChart);
+    const chartIndex = latestCharts.findIndex(chart => chart.id === selectedChart.id);
     if (chartIndex !== -1) {
       setCurrentChartIndex(chartIndex);
+      // Use setTimeout to ensure the state update has completed before scrolling
+      setTimeout(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }, 100);
     }
   };
 
+  const fetchRecentCharts = async () => {
+    try {
+      const response = await fetch(`${baseUrl}/api/latest-from-each`);
+      const data = await response.json();
+      if (response.ok) {
+        setRecentCharts(data);
+      } else {
+        console.error("Failed to fetch recent charts");
+      }
+    }catch (error) {
+      console.error("Error fetching charts:", error);
+    }
+  }
+
   useEffect(() => {
     fetchLatestChart();
+    fetchRecentCharts();
   }, []);
 
   const currentChart = latestCharts[currentChartIndex];
 
   const LatestTopicCard = ({chart}) => {
     return(
-        <div className="p-[12px] bg-[#F9F9F9] w-[435px] h-[122px] rounded-[8px] hover:bg-white hover:shadow-xl transition duration-200">
+        <div className="p-[12px] bg-[#F9F9F9] w-full md:w-[435px] h-fit md:h-[122px] rounded-[8px] hover:bg-white hover:shadow-xl transition duration-200">
           <div className="flex flex-row justify-between items-center">
-            <div className="poppins-font font-medium text-[16px] text-[var(--color-secondary)] break-words">
+            <div className="capitalize poppins-font font-medium text-[12px] md:text-[16px] text-[var(--color-secondary)] break-words">
               {chart.category}
             </div>
             <Image
@@ -76,29 +99,31 @@ export default function Home() {
                 alt={'see more'}
                 width={16}
                 height={12}
-                className="cursor-pointer"
+                className="cursor-pointer hover:opacity-80 transition-opacity"
                 onClick={() => handleChartSelect(chart)}
             />
           </div>
-          <div className="lato-font font-regular text-[16px] mt-3 leading-[26px]">
+          <div className="lato-font font-regular text-[12px] md:text-[16px] mt-3 leading-[24px] md:leading-[26px]">
             {chart.title}
           </div>
         </div>
     );
   }
+
   return (
       <div className="w-full overflow-hidden">
-        <div className="flex justify-end pr-[46px] py-[26px]">
+        <div className="hidden md:flex justify-end pr-[46px] py-[26px]">
           <SearchBar />
         </div>
 
+        <div className="pt-[26px] block md:hidden"></div>
         {loading ? (
             <div className="flex items-center justify-center h-[400px] text-gray-500 text-lg">
               Loading latest chart...
             </div>
         ) : currentChart?.imageURL ? (
-            <div className="flex flex-col lg:flex-row mx-[45px] gap-[48px] items-start ">
-              <div className="flex-shrink-0">
+            <div ref={chartDisplayRef} className="flex flex-col lg:flex-row mx-[16px] md:mx-[45px] gap-[48px] items-start ">
+              <div className="hidden md:block flex-shrink-0">
                 <Image
                     src={currentChart.imageURL}
                     alt={currentChart.title}
@@ -107,19 +132,30 @@ export default function Home() {
                     className="rounded-[8px] w-full max-w-[493px]"
                 />
               </div>
-              <div className="flex-1 min-w-0 max-w-full relative h-[300px]">
-                <div className="poppins-font font-medium text-[16px] text-[var(--color-secondary)] break-words">
+              <div className="flex flex-col md:flex-1 min-w-0 max-w-full md:relative md:h-[300px]">
+                <div className="capitalize poppins-font font-medium text-[12px] pl-2 md:pl-0 md:text-[16px] text-[var(--color-secondary)] break-words">
                   {currentChart.category}
                 </div>
-                <div className="poppins-font font-medium text-[24px] mt-3 break-words leading-tight">
+                <div className="poppins-font font-medium text-[12px] md:text-[24px] mt-[12px] md:mt-3 break-words leading-tight">
                   {currentChart.title}
                 </div>
+
+                <div className="block md:hidden flex-shrink-0 my-[16px] md:my-0">
+                  <Image
+                      src={currentChart.imageURL}
+                      alt={currentChart.title}
+                      width={250}
+                      height={152}
+                      className="rounded-[8px] w-full max-w-[250px]"
+                  />
+                </div>
+
                 <div
-                    className="mt-12 lato-font font-regular text-[16px] break-words leading-[26px] line-clamp-2 overflow-hidden"
+                    className="mt-0 md:mt-5 lg:mt-12 lato-font font-regular text-[10px] md:text-[16px] break-words leading-[18px] md:leading-[26px] line-clamp-2 overflow-hidden"
                 >
                   {currentChart.smallDescription}
                 </div>
-                <div className="absolute bottom-0 right-0">
+                <div className="flex justify-end mt-3 lg:mt-0 lg:absolute lg:bottom-0 lg:right-0">
                   <button
                       className="primary-button"
                       onClick={() => router.push(`/chart/${currentChart.id}`)}
@@ -133,17 +169,17 @@ export default function Home() {
 
         {/* Navigation Controls */}
         {latestCharts.length > 1 && (
-            <div className="flex items-center justify-end mt-12 mb-8 mr-[45px]">
-              <div className="flex items-center gap-4">
+            <div className="flex items-center justify-start md:justify-end mt-5 md:mt-12 mb-8 ml-[16px] md:mr-[45px]">
+              <div className="flex items-center gap-2 md:gap-4">
                 {/* Previous Button */}
                 <button
                     onClick={handlePrevChart}
-                    className="w-6 h-6 rounded-full border-2 border-[#C0C0C0] flex items-center justify-center hover:border-[var(--color-secondary)] transition-colors duration-200 cursor-pointer"
+                    className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-[#C0C0C0] flex items-center justify-center hover:border-[var(--color-secondary)] transition-colors duration-200 cursor-pointer"
                     aria-label="Previous chart"
                 >
                   <svg
-                      width="16"
-                      height="16"
+                      width="14"
+                      height="14"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -155,15 +191,15 @@ export default function Home() {
                 </button>
 
                 {/* Dots Navigation */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 md:gap-2">
                   {latestCharts.map((_, index) => (
                       <button
                           key={index}
                           onClick={() => handleDotClick(index)}
-                          className={`w-2 h-2 rounded-full transition-all duration-200 ${
+                          className={`rounded-full transition-all duration-200 ${
                               index === currentChartIndex
-                                  ? 'bg-[var(--color-secondary)] w-5'
-                                  : 'bg-[#C0C0C0] hover:bg-gray-400'
+                                  ? 'bg-[var(--color-secondary)] w-3 md:w-5 h-2'
+                                  : 'bg-[#C0C0C0] hover:bg-gray-400 w-2 h-2'
                           }`}
                           aria-label={`Go to chart ${index + 1}`}
                       />
@@ -173,12 +209,12 @@ export default function Home() {
                 {/* Next Button */}
                 <button
                     onClick={handleNextChart}
-                    className="w-6 h-6 rounded-full border-2 border-[#C0C0C0] flex items-center justify-center hover:border-[var(--color-secondary)] transition-colors duration-200 cursor-pointer"
+                    className="w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-[#C0C0C0] flex items-center justify-center hover:border-[var(--color-secondary)] transition-colors duration-200 cursor-pointer"
                     aria-label="Next chart"
                 >
                   <svg
-                      width="16"
-                      height="16"
+                      width="14"
+                      height="14"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -192,40 +228,69 @@ export default function Home() {
             </div>
         )}
 
-        <TickerCarousel />
+        <div className="hidden md:block">
+          <TickerCarousel />
+        </div>
 
-        <div className="mx-[45px] my-[24px]">
-          <div className="flex flex-row w-fit gap-[24px] items-center mb-6">
+        {/* Fixed bottom ticker */}
+        <div className="block md:hidden" style={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          width: '100%',
+          zIndex: 900,
+        }}>
+          <TickerCarousel/>
+        </div>
+
+        <div className="mx-[16px] md:mx-[45px] my-[24px]">
+          <div className="flex flex-row w-fit gap-[12px] md:gap-[24px] items-center mb-6">
             <Image
                 src={'/trend.png'}
                 alt={"trend"}
                 width={36}
                 height={36}
+                className="hidden md:block"
             />
-            <div className="poppins-font font-medium text-[24px] text-[var(--footer-bottom-background)]">
+            <Image
+                src={'/trend.png'}
+                alt={"trend"}
+                width={24}
+                height={24}
+                className="block md:hidden"
+            />
+            <div className="poppins-font font-medium text-[14px] md:text-[24px] text-[var(--footer-bottom-background)]">
               Latest Topics
             </div>
           </div>
-          <div className="flex flex-row w-full justify-between mt-[12px]">
+          <div className="flex flex-col gap-3 md:gap-5 lg:flex-row w-full lg:justify-around mt-[12px] md:items-center">
             {latestCharts.filter((_, index) => index !== currentChartIndex).map((chart, index) => (
                 <LatestTopicCard chart={chart} key={index} />
             ))}
           </div>
         </div>
 
-        <div className="mt-[64px] mx-[45px]">
-          <div className="flex flex-row w-fit gap-[24px] items-center mb-6">
+        <div className="mt-[24px] md:mt-[64px] mx-[16px] md:mx-[45px]">
+          <div className="flex flex-row w-fit gap-[12px] md:gap-[24px] items-center mb-[12px] md:mb-6">
             <Image
                 src={'/history.png'}
                 alt={"trend"}
                 width={36}
                 height={36}
+                className="hidden md:block"
             />
-            <div className="poppins-font font-medium text-[24px] text-[var(--footer-bottom-background)]">
+            <Image
+                src={'/history.png'}
+                alt={"trend"}
+                width={24}
+                height={24}
+                className="block md:hidden"
+            />
+            <div className="poppins-font font-medium text-[14px] md:text-[24px] text-[var(--footer-bottom-background)]">
               Recent Reports
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             {recentCharts.map((chart, index) => (
                 <ChartCard chart={chart} key={index} />
             ))}

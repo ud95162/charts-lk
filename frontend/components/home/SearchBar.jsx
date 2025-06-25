@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation"; // ✅ For App Router (app/ folder)
 
-function SearchBar() {
+function SearchBar({mobile = false}) {
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
     const [categories, setCategories] = useState([]);
     const [search, setSearch] = useState("");
@@ -58,15 +58,15 @@ function SearchBar() {
     return (
         <div
             ref={wrapperRef}
-            className="relative w-[280px] flex justify-end border-1 border-black rounded-[20px]"
+            className={`relative  flex justify-end border-1 ${mobile ? "border-white w-full" : "border-black w-[280px]"} rounded-[20px]`}
         >
             <input
                 type="text"
                 value={search}
                 onFocus={handleFocus}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search categories..."
-                className="w-full px-4 py-2 text-sm focus:outline-none roboto-font font-regular text-[14px] text-[#6E6E6E]"
+                placeholder="Search Reports..."
+                className={`w-full px-4 py-2 text-sm focus:outline-none roboto-font font-regular text-[14px] ${mobile ? "text-[#B3B3B3]" : "text-[#6E6E6E]"}`}
             />
 
             {showDropdown && categories.length > 0 && (

@@ -80,7 +80,7 @@ function Register({onClose, loginOpen}) {
     };
 
     return (
-        <div className="bg-white p-6 rounded-[8px] shadow-xl w-[400px]">
+        <div className="bg-white p-6 rounded-[8px] shadow-xl w-[360px] md:w-[400px]">
             <div className="flex flex-row justify-between items-center pl-[10px] pb-[12px]">
                 <Image
                     src={'/logo.png'}
@@ -128,7 +128,6 @@ function Register({onClose, loginOpen}) {
                         value={formData.email}
                         onChange={(e) => handleInputChange('email', e.target.value)}
                         autoComplete="off"
-                        autoFill="off"
                         className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font ${
                             errors.email ? 'focus:ring-red-500 ring-2 ring-red-500' : 'focus:ring-[var(--color-secondary)]'
                         }`}
@@ -153,7 +152,6 @@ function Register({onClose, loginOpen}) {
                             value={formData.password}
                             onChange={(e) => handleInputChange('password', e.target.value)}
                             autoComplete="new-password"
-                            autoFill="off"
                             className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 pr-[48px] lato-font ${
                                 errors.password ? 'focus:ring-red-500 ring-2 ring-red-500' : 'focus:ring-[var(--color-secondary)]'
                             }`}

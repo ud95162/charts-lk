@@ -72,9 +72,10 @@ function CategoryPage({ params }) {
                 <TickerCarousel />
             </div>
 
-            <div className="mx-[45px] py-[32px] pb-[100px]"> {/* extra bottom padding to avoid overlap */}
-                <div className="flex flex-row gap-[24px] justify-start items-center">
-                    <div className="flex items-center justify-center w-[36px] h-[36px]">
+            <div className="mx-[16px] md:mx-[45px] py-[32px] pb-[100px]"> {/* extra bottom
+             padding to avoid overlap */}
+                <div className="flex flex-row gap-[12px] md:gap-[24px] justify-start items-center">
+                    <div className="hidden md:flex items-center justify-center w-[36px] h-[36px]">
                         <Image
                             src={'/filter.png'}
                             alt={'filter'}
@@ -82,11 +83,19 @@ function CategoryPage({ params }) {
                             height={29}
                         />
                     </div>
+                    <div className="flex md:hidden items-center justify-center w-[24px] h-[24px]">
+                        <Image
+                            src={'/filter.png'}
+                            alt={'filter'}
+                            width={17}
+                            height={19}
+                        />
+                    </div>
 
                     {loadingCategory ? (
                         <div/>
                     ) : (
-                        <div className="poppins-font capitalize font-medium text-[24px] text-[var(--footer-bottom-background)]">
+                        <div className="poppins-font capitalize font-medium text-[14px] md:text-[24px] text-[var(--footer-bottom-background)]">
                             {category?.name}
                         </div>
                     )}
@@ -96,7 +105,7 @@ function CategoryPage({ params }) {
                     {loadingCharts ? (
                         <div className="mt-6 text-gray-500 text-sm">Loading charts...</div>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                             {charts.map((chart, index) => (
                                 <ChartCard chart={chart} key={index} />
                             ))}
