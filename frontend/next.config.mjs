@@ -14,6 +14,11 @@ const nextConfig = {
                 port: '3000',
                 pathname: '/api/uploads/**',
             },
+            {
+                protocol: 'https',
+                hostname: 'firebasestorage.googleapis.com',
+                pathname: '/v0/b/**',
+            },
         ],
     },
 };

@@ -35,7 +35,10 @@ const ChartForm = ({chartId = null, onSuccess, onCancel}) => {
             try {
                 const response = await fetch('/api/categories');
                 const data = await response.json();
-                setCategories(data.data);
+                const allCategories = data.data;
+                const activeCategories = allCategories.filter(cat => cat.active === 1);
+                setCategories(activeCategories);
+                console.log(activeCategories);
             } catch (error) {
                 console.error('Error fetching categories:', error);
                 toast.error('Failed to load categories');

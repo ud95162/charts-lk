@@ -1,4 +1,3 @@
-import {NextResponse} from "next/server";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { withCors, handleOptions } from "@/lib/cors";

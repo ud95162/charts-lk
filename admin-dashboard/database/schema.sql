@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS user (
     renewAt DATETIME,
     subsPlan ENUM('weekly', 'monthly', 'annually'),
     subscribed BOOLEAN,
+    type ENUM('individual', 'corporate'),
     createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
     updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     );
@@ -54,6 +55,19 @@ CREATE TABLE IF NOT EXISTS tickers (
     createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
     updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     );
+
+CREATE TABLE password_reset_tokens (
+                                       id INT AUTO_INCREMENT PRIMARY KEY,
+                                       user_id INT NOT NULL,
+                                       token VARCHAR(64) NOT NULL UNIQUE,
+                                       expires_at DATETIME NOT NULL,
+                                       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                                       used_at DATETIME NULL DEFAULT NULL,
+                                       ip_address VARCHAR(45) NULL DEFAULT NULL,
+                                       user_agent TEXT NULL DEFAULT NULL,
+                                       FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+
 
 
 SET GLOBAL event_scheduler = ON;

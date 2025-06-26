@@ -31,7 +31,7 @@ function Footer(props) {
         )
     }
     return (
-        <div className={`bg-[#F9F9F9] p-[16px] md:px-[70px] md:py-[27px] w-full h-fit rounded-tl-[60px] md:rounded-tl-[80px] mb-[50px] md:mb-0 ${pathName !== "/" ? "md:mb-[50px]" : ""}`}>
+        <div className={`bg-[#F9F9F9] p-[16px] md:px-[70px] md:py-[27px] w-full h-fit rounded-tl-[60px] md:rounded-tl-[80px] mb-[50px] md:mb-0 ${(pathName !== "/" && !pathName.startsWith("/reset-password")) ? "md:mb-[50px]" : ""}`}>
             <div className="flex flex-row justify-end items-center gap-[30px] md:gap-[57px]">
                 <FooterNav text="Home" path="/"/>
                 <FooterNav text="About Us" path="/about"/>
@@ -58,13 +58,13 @@ function Footer(props) {
                     />
 
                     <div className="flex flex-row items-center gap-[24px] mt-[12px] md:mt-[48px]">
-                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                        <a href="https://web.facebook.com/profile.php?id=100035319913777" target="_blank" rel="noopener noreferrer">
                             <FaFacebookF className="w-[16px] h-[16px] md:w-[20px] md:h-[20px] text-black hover:scale-110 transition-transform" />
                         </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                        <a href="https://www.linkedin.com/in/charts-lk-71a846157/recent-activity/all/" target="_blank" rel="noopener noreferrer">
                             <FaLinkedinIn className="w-[16px] h-[16px] md:w-[20px] md:h-[20px] text-black hover:scale-110 transition-transform" />
                         </a>
-                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+                        <a href="https://x.com/ChartsLk" target="_blank" rel="noopener noreferrer">
                             <FaTwitter className="w-[16px] h-[16px] md:w-[20px] md:h-[20px] text-black hover:scale-110 transition-transform" />
                         </a>
                     </div>

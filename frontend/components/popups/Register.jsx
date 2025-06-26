@@ -65,7 +65,21 @@ function Register({onClose, loginOpen}) {
         setIsLoading(true);
 
         try {
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/users/email-validate`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: formData.email }),
+            });
+
+            if (response.ok) {
+                const { exists } = await response.json();
+
+                if (exists) {
+                    setErrors({ general: 'Email already exists. Please try another email.' });
+                    setIsLoading(false);
+                    return;
+                }
+            }
 
             sessionStorage.setItem('registrationData', JSON.stringify({formData}));
 

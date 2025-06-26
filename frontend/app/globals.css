@@ -93,6 +93,10 @@ body {
   font-family: var(--font-lato), serif !important;
 }
 
+.font-medium {
+  font-weight: 500;
+}
+
 @media (max-width: 768px) {
   .primary-button,
   .primary-button-full {

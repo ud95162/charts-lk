@@ -94,13 +94,13 @@ function Contact(props) {
                             Social media
                         </div>
                         <div className="mx-10 md:mx-0 lg:mx-0 mt-[24px] px-[14.5px] md:px-0 lg:px-[14.5px] flex flex-row justify-around md:justify-center lg:justify-start gap-[64px] md:gap-[48px] lg:gap-[64px]">
-                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                            <a href="https://web.facebook.com/profile.php?id=100035319913777" target="_blank" rel="noopener noreferrer">
                                 <FaFacebookF className="w-[20px] h-[20px] text-black hover:scale-110 transition-transform" />
                             </a>
-                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                            <a href="https://www.linkedin.com/in/charts-lk-71a846157/recent-activity/all/" target="_blank" rel="noopener noreferrer">
                                 <FaLinkedinIn className="w-[20px] h-[20px] text-black hover:scale-110 transition-transform" />
                             </a>
-                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+                            <a href="https://x.com/ChartsLk" target="_blank" rel="noopener noreferrer">
                                 <FaTwitter className="w-[20px] h-[20px] text-black hover:scale-110 transition-transform" />
                             </a>
                         </div>

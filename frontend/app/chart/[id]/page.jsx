@@ -1,5 +1,5 @@
 "use client"
-import React, {use, useEffect, useState} from 'react';
+import React, {use, useEffect, useRef, useState} from 'react';
 import TickerCarousel from "@/components/home/TickerCarousel";
 import Image from "next/image";
 import Login from "@/components/popups/Login";
@@ -12,6 +12,7 @@ function ChartPage({params}) {
     const [loading, setLoading] = useState(true);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isSubscribed, setIsSubscribed] = useState(false);
+    const [renewAt, setRenewAt] = useState(null);
 
     // State for popups
     const [showLogin, setShowLogin] = useState(false);
@@ -40,6 +41,7 @@ function ChartPage({params}) {
         const data = json.user;
         if (response.ok) {
             setIsSubscribed(data.subscribed)
+            setRenewAt(data.renewAt)
             console.log("User data:", data);
         } else {
             console.error("Failed to fetch user");
@@ -79,6 +81,28 @@ function ChartPage({params}) {
         };
     }, [])
 
+
+    useEffect(() => {
+        if (!isSubscribed || !renewAt) return;
+
+        const checkSubscriptionExpiry = () => {
+            const renewTime = new Date(renewAt).getTime();
+            const now = Date.now();
+
+            if (now >= renewTime) {
+                window.location.reload();
+            }
+        };
+
+        // Check immediately on mount
+        checkSubscriptionExpiry();
+
+        // Set up interval to check every minute
+        const intervalId = setInterval(checkSubscriptionExpiry, 30000);
+
+        return () => clearInterval(intervalId);
+    }, [isSubscribed, renewAt]);
+
     const formattedDate = chart ? new Date(chart.createdAt).toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',
@@ -114,6 +138,14 @@ function ChartPage({params}) {
         setShowLogin(false);
         setShowRegister(false);
     };
+
+    if (loading) {
+        return (
+            <div className="flex items-center justify-center h-screen text-gray-500 text-lg">
+                Loading...
+            </div>
+        );
+    }
 
     return (
         <div>
@@ -155,7 +187,7 @@ function ChartPage({params}) {
                         </div>
 
                         <div className="mt-[24px] flex flex-col xl:flex-row justify-between gap-[24px] xl:gap-20">
-                            <div className="relative w-full xl:min-w-[493px]">
+                            <div className="relative w-full xl:min-w-[493px] xl:w-auto">
                                 <Image
                                     src={chart.imageURL}
                                     alt={chart.title}

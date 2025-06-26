@@ -198,8 +198,15 @@ const ChartsPage = () => {
                                         <td className="text-gray-600">{chart.category}</td>
                                         <td>{chart.title}</td>
                                         <td>
-                                            <Image src={chart.thumbURL} width={100} height={100} alt={chart.title} />
+                                            {chart.thumbURL ? (
+                                                <Image src={chart.thumbURL} width={100} height={100} alt={chart.title} />
+                                            ) : (
+                                                <div className="w-[100px] h-[100px] bg-gray-200 flex items-center justify-center text-xs text-gray-500">
+                                                    No image
+                                                </div>
+                                            )}
                                         </td>
+
                                         <td>{new Date(chart.createdAt).toLocaleString('en-GB', {
                                             day: '2-digit',
                                             month: '2-digit',

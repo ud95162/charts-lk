@@ -83,10 +83,11 @@ export async function POST(request) {
                     renewAt,
                     subsUpdateAt,
                     role,
+                                  type,
                     createdAt,
                     updatedAt
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?, NOW(), NOW())
             `,
             values: [
                 email,
@@ -102,7 +103,8 @@ export async function POST(request) {
                 subsPlan,
                 renewAt,
                 subsUpdateAt,
-                "user"
+                "user",
+                "individual"
             ],
         });
 

@@ -41,6 +41,11 @@ function AdminSidebar({onLogout, userData}) {
             name: 'Tickers',
             href: '/tickers',
             icon: faSitemap,
+        },
+        {
+            name: 'Users',
+            href: '/users',
+            icon: faUser,
         }
     ];
 
@@ -167,7 +172,7 @@ function AdminLayoutContent({children}) {
                     <AdminSidebar onLogout={logout} userData={userData}/>
                     <div className="ml-72 flex-1 flex flex-col overflow-hidden">
                         <main className="flex-1 overflow-y-auto bg-gray-50 p-6">
-                            <div className="max-w-7xl mx-auto">
+                            <div className="max-w-10xl mx-auto">
                                 {children}
                             </div>
                         </main>

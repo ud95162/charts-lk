@@ -110,6 +110,14 @@ export default function Home() {
     );
   }
 
+  if (loading) {
+    return (
+        <div className="flex items-center justify-center h-screen text-gray-500 text-lg">
+          Loading...
+        </div>
+    );
+  }
+
   return (
       <div className="w-full overflow-hidden">
         <div className="hidden md:flex justify-end pr-[46px] py-[26px]">

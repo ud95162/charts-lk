@@ -6,6 +6,12 @@ import dotenv from "dotenv"
 // Load environment variables
 dotenv.config()
 
+/**
+ * Sets up the database by establishing a connection, reading the SQL schema file, and executing the schema to create the database structure.
+ * This includes creating the necessary tables, indexes, or other database objects as defined in the schema.
+ *
+ * @return {Promise<void>} A promise that resolves when the database setup is completed successfully or rejects if an error occurs during the process.
+ */
 async function setupDatabase() {
     console.log("Starting database setup...")
 

@@ -59,6 +59,14 @@ function CategoryPage({ params }) {
         }
     }, [category]);
 
+    if (loadingCategory || loadingCharts ) {
+        return (
+            <div className="flex items-center justify-center h-screen text-gray-500 text-lg">
+                Loading...
+            </div>
+        );
+    }
+
     return (
         <div>
             {/* Fixed bottom ticker */}

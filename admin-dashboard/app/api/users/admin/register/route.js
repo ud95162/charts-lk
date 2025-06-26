@@ -39,14 +39,16 @@ export async function POST(request) {
                                    email,
                                    password,
                                    role,
+                                  type,
                                    createdAt,
                                    updatedAt)
-                VALUES (?, ?, ?, NOW(), NOW())
+                VALUES (?, ?, ?,?,  NOW(), NOW())
             `,
             values: [
                 requestBody.email,
                 hashedPassword,
-                "admin"
+                "admin",
+                "corporate"
             ]
         });
 

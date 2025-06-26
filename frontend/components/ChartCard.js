@@ -15,12 +15,17 @@ function ChartCard({chart}) {
             <div className="capitalize pl-4 poppins-font font-medium text-[12px] md:text-[16px] text-[var(--color-secondary)] break-words mb-[14px] md:mb-[16px]">
                 {chart.category}
             </div>
-            <Image
-                src={chart.imageURL}
-                alt={chart.title}
-                width={360}
-                height={219}
-            />
+            <div className="w-fit h-fit bg-[var(--footer-bottom-background)]">
+                <Image
+                    src={chart.imageURL}
+                    alt={chart.title}
+                    width={360}
+                    height={219}
+                    className="max-h-[219px] transition-transform duration-500 ease-in-out hover:scale-95 border-0"
+                />
+            </div>
+
+
             <div className="mt-[16px] md:mt-[24px] lato-font font-regular text-[12px] leading-[24px] md:text-[16px] md:leading-[26px] mb-[16px] text-[#484848]">
                 {chart.title}
             </div>
