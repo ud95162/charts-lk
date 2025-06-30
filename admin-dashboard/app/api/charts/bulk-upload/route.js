@@ -23,8 +23,8 @@ export async function POST() {
                     chart.smallDescription || '',
                     chart.description || '',
                     chart.isPremium ? 1 : 0,
-                    chart.imageURL || null,
-                    chart.thumbURL || null
+                    convertFirebaseUrlToCustom(chart.imageURL),
+                    convertFirebaseUrlToCustom(chart.thumbURL),
                 ]
             });
         }
@@ -35,3 +35,14 @@ export async function POST() {
         return new Response(JSON.stringify({ error: "Failed to insert charts" }), { status: 500 });
     }
 }
+
+function convertFirebaseUrlToCustom(url) {
+    if (!url) return null;
+    const match = url.match(/token=([a-zA-Z0-9\-]+)/);
+    if (match) {
+        const token = match[1];
+        return `https://charts.lk/uploads/${token}.jpg`;
+    }
+    return url; // fallback to original URL if token not found
+}
+

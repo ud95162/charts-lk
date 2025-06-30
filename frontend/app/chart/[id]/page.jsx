@@ -139,6 +139,23 @@ function ChartPage({params}) {
         setShowRegister(false);
     };
 
+
+    const [imageLoaded, setImageLoaded] = useState(false);
+    const [imageError, setImageError] = useState(false);
+
+    // Handler when image loads successfully
+    const handleLoad = () => {
+        setImageLoaded(true);
+        setImageError(false);
+    };
+
+    // Handler if image fails to load
+    const handleError = () => {
+        setImageLoaded(false);
+        setImageError(true);
+    };
+
+
     if (loading) {
         return (
             <div className="flex items-center justify-center h-screen text-gray-500 text-lg">
@@ -194,6 +211,8 @@ function ChartPage({params}) {
                                     width={493}
                                     height={300}
                                     className="hidden xl:block rounded-[8px] w-full max-w-[493px]"
+                                    onLoadingComplete={handleLoad}
+                                    onError={handleError}
                                 />
 
                                     <Image
@@ -203,11 +222,14 @@ function ChartPage({params}) {
                                         width={360}
                                         height={240}
                                         className="block xl:hidden rounded-[8px]"
+                                        onLoadingComplete={handleLoad}
+                                        onError={handleError}
                                     />
 
-                                {!isSubscribed && (
+                                {!isSubscribed && imageLoaded && (
                                     <div
-                                        className="absolute inset-0 bg-white/10 bg-opacity-60 backdrop-blur-sm rounded-[8px] z-10 pointer-events-none"/>
+                                        className="absolute inset-0 bg-white/10 bg-opacity-60 backdrop-blur-sm rounded-[8px] z-10 pointer-events-none"
+                                    />
                                 )}
                             </div>
 
