@@ -120,7 +120,7 @@ export async function POST(request) {
         });
 
         // Compose reset URL
-        const resetUrl = `${process.env.FRONTEND_URL}/reset-password?token=${token}`;
+        const resetUrl = `${process.env.NEXT_PUBLIC_FRONTEND_URL}/reset-password?token=${token}`;
 
         // Send professional email
         await sendEmail({

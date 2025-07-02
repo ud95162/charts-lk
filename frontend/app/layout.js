@@ -5,6 +5,7 @@ import {Toaster} from "react-hot-toast";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import Script from "next/script";
 
 // Font setup
 const inter = Inter({subsets: ["latin"], variable: "--font-inter"});
@@ -56,6 +57,11 @@ export default function RootLayout({ children }) {
             }}
         />
         <Header/>
+        <Script
+            src="https://www.payhere.lk/lib/payhere.js"
+            strategy="afterInteractive"
+            // onLoad={() => console.log("PayHere script loaded")}
+        />
         <div className="mt-[80px] md:mt-[110px]">
             {children}
         </div>

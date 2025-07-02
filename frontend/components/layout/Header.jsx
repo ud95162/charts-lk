@@ -16,6 +16,7 @@ function Header() {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [user, setUser] = useState(null);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [userId, setUserId] = useState(null);
 
     // Check authentication status on component mount and when localStorage changes
     useEffect(() => {
@@ -23,10 +24,13 @@ function Header() {
             try {
                 const authToken = localStorage.getItem('authToken');
                 const username = localStorage.getItem('username');
+                const userId = localStorage.getItem('userId');
+                console.log("user id from local storage:", userId);
 
                 if (authToken && username) {
                     setIsAuthenticated(true);
                     setUser(username);
+                    setUserId(userId);
                 } else {
                     setIsAuthenticated(false);
                     setUser(null);
@@ -146,9 +150,26 @@ function Header() {
                     <div className="flex flex-row items-center md:gap-2 lg:gap-[48px]">
                         {isAuthenticated ? (
                             <>
-                                {/*<div className="text-[14px] text-white poppins-font font-medium capitalize">*/}
-                                {/*    @{user}*/}
-                                {/*</div>*/}
+                                {/* User Icon as a navigation link */}
+                                {userId && (
+
+                                    <Link href={`/profile/${userId}`} className="p-2 text-gray-300 hover:text-gray-100 transition-colors duration-200">
+                                    <svg
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+                                        <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg>
+                                </Link>
+                                    )}
                                 <div
                                     className="text-[14px] text-white poppins-font font-medium border-1 border-white px-[20px] py-[10px] rounded-[6px] min-w-[100px] text-center cursor-pointer hover:bg-red-500 hover:border-red-500 transition-all duration-300 flex items-center justify-center gap-2"
                                     onClick={handleLogout}
@@ -280,6 +301,25 @@ function Header() {
                     <div className=" py-6 mt-auto">
                         {isAuthenticated ? (
                             <div className=" flex flex-row items-center justify-between gap-5">
+                                {/* User Icon as a navigation link */}
+                                {userId && (
+                                    <Link href={`/profile/${userId}`}  className="p-2 text-gray-300 hover:text-gray-100 transition-colors duration-200">
+                                    <svg
+                                        width="24"
+                                        height="24"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+                                        <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg>
+                                </Link>
+                                    )}
                                 <button
                                     className="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition-colors duration-200 flex items-center justify-center gap-2"
                                     onClick={handleLogout}

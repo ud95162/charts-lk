@@ -162,6 +162,17 @@ export default function ResetPasswordPage() {
         return 'Strong';
     };
 
+    if (loading) {
+        return (
+            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
+                <div className="flex justify-center items-center min-h-[50vh]">
+                    <div
+                        className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--color-secondary)]"></div>
+                </div>
+            </div>
+        );
+    }
+
     if (validating) {
         return (
             <div className="min-h-screen bg-white flex items-center justify-center p-4">

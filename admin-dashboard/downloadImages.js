@@ -4,7 +4,8 @@ const AdmZip = require('adm-zip');
 const path = require('path');
 
 // Read URLs from urls.txt file
-const imageUrls = fs.readFileSync('C:/Users/sdilr/Downloads/urls.txt', 'utf-8')
+const readFrom = process.env.CHARTS_IMAGE_URLS_FILE || 'C:/Users/sdilr/Downloads/urls.txt';
+const imageUrls = fs.readFileSync(readFrom, 'utf-8')
     .split('\n')
     .map(line => line.trim())
     .filter(line => line.length > 0);
@@ -26,7 +27,7 @@ async function downloadImage(url) {
 
 async function downloadAllAndZip() {
     const zip = new AdmZip();
-    const outputPath = 'C:/Users/sdilr/OneDrive/Desktop/Cloud-Edesign/images.zip';
+    const outputPath = process.env.CHARTS_IMAGE_ZIP_DIR || 'C:/Users/sdilr/OneDrive/Desktop/Cloud-Edesign/images.zip';
 
     for (let i = 0; i < imageUrls.length; i++) {
         const url = imageUrls[i];

@@ -46,6 +46,11 @@ function AdminSidebar({onLogout, userData}) {
             name: 'Users',
             href: '/users',
             icon: faUser,
+        },
+        {
+            name: 'Subscriptions',
+            href: '/subscriptions',
+            icon: faChartLine,
         }
     ];
 

@@ -12,7 +12,7 @@ function ChartPage({params}) {
     const [loading, setLoading] = useState(true);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isSubscribed, setIsSubscribed] = useState(false);
-    const [renewAt, setRenewAt] = useState(null);
+    const [cancelAt, setCancelAt] = useState(null);
 
     // State for popups
     const [showLogin, setShowLogin] = useState(false);
@@ -41,7 +41,7 @@ function ChartPage({params}) {
         const data = json.user;
         if (response.ok) {
             setIsSubscribed(data.subscribed)
-            setRenewAt(data.renewAt)
+            setCancelAt(data.cancelAt || null);
             console.log("User data:", data);
         } else {
             console.error("Failed to fetch user");
@@ -83,10 +83,10 @@ function ChartPage({params}) {
 
 
     useEffect(() => {
-        if (!isSubscribed || !renewAt) return;
+        if (!isSubscribed || !cancelAt) return;
 
         const checkSubscriptionExpiry = () => {
-            const renewTime = new Date(renewAt).getTime();
+            const renewTime = new Date(cancelAt).getTime();
             const now = Date.now();
 
             if (now >= renewTime) {
@@ -101,7 +101,7 @@ function ChartPage({params}) {
         const intervalId = setInterval(checkSubscriptionExpiry, 30000);
 
         return () => clearInterval(intervalId);
-    }, [isSubscribed, renewAt]);
+    }, [isSubscribed, cancelAt]);
 
     const formattedDate = chart ? new Date(chart.createdAt).toLocaleDateString('en-US', {
         year: 'numeric',
@@ -158,8 +158,11 @@ function ChartPage({params}) {
 
     if (loading) {
         return (
-            <div className="flex items-center justify-center h-screen text-gray-500 text-lg">
-                Loading...
+            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
+                <div className="flex justify-center items-center min-h-[50vh]">
+                    <div
+                        className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--color-secondary)]"></div>
+                </div>
             </div>
         );
     }

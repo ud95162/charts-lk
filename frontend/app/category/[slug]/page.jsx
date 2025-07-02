@@ -61,9 +61,12 @@ function CategoryPage({ params }) {
 
     if (loadingCategory || loadingCharts ) {
         return (
-            <div className="flex items-center justify-center h-screen text-gray-500 text-lg">
-                Loading...
-            </div>
+                <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
+                    <div className="flex justify-center items-center min-h-[50vh]">
+                        <div
+                            className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--color-secondary)]"></div>
+                    </div>
+                </div>
         );
     }
 

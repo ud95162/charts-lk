@@ -4,7 +4,7 @@ import db from "@/lib/db";
 export async function POST() {
     try {
         const response = await fetch("https://api-charts.web.app/charts/all/0/20", {
-            timeout: 10000 // 10 seconds timeout
+            timeout: 10000
         });
 
         const charts = await response.json();

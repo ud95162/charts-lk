@@ -5,6 +5,7 @@ const nextConfig = {
             'localhost',
             'firebasestorage.googleapis.com',
             'flagcdn.com',
+            'charts.lk',
         ],
     },
 };

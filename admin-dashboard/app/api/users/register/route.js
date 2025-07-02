@@ -52,18 +52,28 @@ export async function POST(request) {
         const hashedPassword = await bcrypt.hash(password, 8);
 
         const subsUpdateAt = new Date();
-        let renewAt;
 
-        if(subsPlan === "weekly"){
-            renewAt = new Date(subsUpdateAt.getTime() + 7 * 24 * 60 * 60 * 1000);
-        }
-        if(subsPlan === "monthly"){
-            renewAt = new Date(subsUpdateAt.getTime() + 30 * 24 * 60 * 60 * 1000);
-        }
-        if(subsPlan === "annually"){
-            renewAt = new Date(subsUpdateAt.getTime() + 365 * 24 * 60 * 60 * 1000);
+        let renewAt = new Date(subsUpdateAt); // start with a copy
+
+        if (subsPlan === "weekly") {
+            renewAt.setDate(renewAt.getDate() + 7);
+        } else if (subsPlan === "monthly") {
+            renewAt.setMonth(renewAt.getMonth() + 1);
+        } else if (subsPlan === "quarterly") {
+            renewAt.setMonth(renewAt.getMonth() + 3);
+        } else if (subsPlan === "yearly") {
+            renewAt.setFullYear(renewAt.getFullYear() + 1);
         }
 
+        const pending = await db.executeQuery({
+            query: `SELECT * FROM pending_subscriptions WHERE email = ?`,
+            values: [email] // use registered user's email
+        });
+
+        let subscriptionId;
+        if (pending.length > 0) {
+            subscriptionId = pending[0].subscriptionId;
+        }
 
         // Insert new user
         const result = await db.executeQuery({
@@ -84,10 +94,11 @@ export async function POST(request) {
                     subsUpdateAt,
                     role,
                                   type,
+                    subscriptionId,
                     createdAt,
                     updatedAt
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?, NOW(), NOW())
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?, NOW(), NOW())
             `,
             values: [
                 email,
@@ -104,7 +115,8 @@ export async function POST(request) {
                 renewAt,
                 subsUpdateAt,
                 "user",
-                "individual"
+                "individual",
+                subscriptionId
             ],
         });
 
