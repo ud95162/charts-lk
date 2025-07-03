@@ -237,11 +237,12 @@ function ChartPage({params}) {
                             </div>
 
                             <div className="flex flex-col">
-                                <div
+                                {isSubscribed &&  <div
                                     className="lato-font font-regular text-[11px] md:text-[16px] break-words leading-[18px] md:leading-[26px] line-clamp-2 overflow-hidden"
                                 >
                                     {chart.smallDescription}
                                 </div>
+                                }
 
                                 {isSubscribed ? (
                                     <div

@@ -1,10 +1,19 @@
-const fs = require('fs');
-const axios = require('axios');
-const AdmZip = require('adm-zip');
-const path = require('path');
+// const fs = require('fs');
+// const axios = require('axios');
+// const AdmZip = require('adm-zip');
+// const path = require('path');
+
+import fs from "fs"
+import path from "path"
+import AdmZip from "adm-zip"
+import axios from "axios"
+import dotenv from "dotenv"
+
+// Load environment variables
+dotenv.config()
 
 // Read URLs from urls.txt file
-const readFrom = process.env.CHARTS_IMAGE_URLS_FILE || 'C:/Users/sdilr/Downloads/urls.txt';
+const readFrom = process.env.CHARTS_IMAGE_URLS_FILE || '/var/www/charts-lk-uploads/urls.txt';
 const imageUrls = fs.readFileSync(readFrom, 'utf-8')
     .split('\n')
     .map(line => line.trim())
@@ -27,7 +36,7 @@ async function downloadImage(url) {
 
 async function downloadAllAndZip() {
     const zip = new AdmZip();
-    const outputPath = process.env.CHARTS_IMAGE_ZIP_DIR || 'C:/Users/sdilr/OneDrive/Desktop/Cloud-Edesign/images.zip';
+    const outputPath = process.env.CHARTS_IMAGE_ZIP_DIR || '/var/www/charts-lk-uploads/images.zip';
 
     for (let i = 0; i < imageUrls.length; i++) {
         const url = imageUrls[i];

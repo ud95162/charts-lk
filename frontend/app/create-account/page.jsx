@@ -488,6 +488,7 @@ function CreateAccount(props) {
                                         <div className="text-[10px] text-gray-500 mt-0.5">
                                             {planObj.plan === "monthly"
                                                 ? "per month"
+                                                : planObj.plan === "weekly"?"per week"
                                                 : planObj.plan === "yearly"
                                                     ? "per year"
                                                     : "per quarter"}
