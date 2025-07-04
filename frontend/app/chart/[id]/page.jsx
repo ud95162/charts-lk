@@ -181,7 +181,7 @@ function ChartPage({params}) {
             </div>
 
             {loading ? (
-                    <div className="mx-[16px] md:mx-[70px] py-[45px]">
+                    <div className="mx-[16px] md:mx-[70px] py-[85px]">
                         <div className="flex items-center justify-center">
                             <div className="spinner-border text-primary" role="status">
                                 <span className="visually-hidden">Loading...</span>
@@ -189,7 +189,7 @@ function ChartPage({params}) {
                         </div>
                     </div>
                 ) :
-                (<div className="mx-[16px] lg:mx-[70px] py-[18px] md:py-[45px]">
+                (<div className="mx-[16px] lg:mx-[70px] py-[18px] md:py-[85px]">
                         <div className="first-letter:uppercase lowercase poppins-font font-medium text-[13px] md:text-[24px]">
                             {chart.title}
                         </div>
@@ -237,7 +237,7 @@ function ChartPage({params}) {
                             </div>
 
                             <div className="flex flex-col">
-                                {isSubscribed &&  <div
+                                {!isSubscribed &&  <div
                                     className="lato-font font-regular text-[11px] md:text-[16px] break-words leading-[18px] md:leading-[26px] line-clamp-2 overflow-hidden"
                                 >
                                     {chart.smallDescription}

@@ -19,6 +19,12 @@ const nextConfig = {
                 hostname: 'charts.lk',
                 pathname: '/uploads/**',
             },
+            {
+                protocol: 'https',
+                hostname: 'firebasestorage.googleapis.com',
+                pathname: '/v0/**',
+            },
+
         ],
     },
 };

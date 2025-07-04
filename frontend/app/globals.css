@@ -96,6 +96,9 @@ body {
 .font-medium {
   font-weight: 500;
 }
+button{
+  font-family: var(--font-poppins), serif !important;
+}
 
 @media (max-width: 768px) {
   .primary-button,

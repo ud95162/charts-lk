@@ -83,7 +83,7 @@ function CategoryPage({ params }) {
                 <TickerCarousel />
             </div>
 
-            <div className="mx-[16px] md:mx-[45px] py-[32px] pb-[100px]"> {/* extra bottom
+            <div className="mx-[16px] md:mx-[45px] py-[85px] pb-[100px]"> {/* extra bottom
              padding to avoid overlap */}
                 <div className="flex flex-row gap-[12px] md:gap-[24px] justify-start items-center">
                     <div className="hidden md:flex items-center justify-center w-[36px] h-[36px]">

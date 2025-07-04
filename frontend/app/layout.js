@@ -62,7 +62,7 @@ export default function RootLayout({ children }) {
             strategy="afterInteractive"
             // onLoad={() => console.log("PayHere script loaded")}
         />
-        <div className="mt-[80px] md:mt-[110px]">
+        <div className="mt-[80px] md:mt-[100px]">
             {children}
         </div>
         <Footer/>

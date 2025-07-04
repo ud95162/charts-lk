@@ -5,6 +5,7 @@ import SearchBar from "@/components/home/SearchBar";
 import Image from "next/image";
 import ChartCard from "@/components/ChartCard";
 import {useRouter} from "next/navigation";
+import CategoryNavBar from "@/components/home/CategoryNavBar";
 
 export default function Home() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
@@ -122,10 +123,11 @@ export default function Home() {
   }
 
   return (
-      <div className="w-full overflow-hidden">
-        <div className="hidden md:flex justify-end pr-[46px] py-[26px]">
-          <SearchBar />
-        </div>
+      <div className="w-full overflow-hidden  ">
+
+        {/*<div className="hidden md:flex justify-end pr-[46px] py-[26px]">*/}
+        {/*  <SearchBar />*/}
+        {/*</div>*/}
 
         <div className="pt-[26px] block md:hidden"></div>
         {loading ? (
@@ -133,7 +135,7 @@ export default function Home() {
               Loading latest chart...
             </div>
         ) : currentChart?.imageURL ? (
-            <div ref={chartDisplayRef} className="flex flex-col lg:flex-row mx-[16px] md:mx-[45px] gap-[48px] items-start ">
+            <div ref={chartDisplayRef} className="flex flex-col lg:flex-row mx-[16px] md:mx-[45px] gap-[48px] items-start mt-30">
               <div className="hidden md:block flex-shrink-0">
                 <Image
                     src={currentChart.imageURL}

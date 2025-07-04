@@ -282,7 +282,7 @@ function Profile({params}) {
 
     if (loading) {
         return (
-            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
+            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[85px]">
                 <div className="flex justify-center items-center min-h-[50vh]">
                     <div
                         className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--color-secondary)]"></div>
@@ -293,7 +293,7 @@ function Profile({params}) {
 
     if (!user) {
         return (
-            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
+            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[85px]">
                 <div className="flex justify-center items-center min-h-[50vh]">
                     <div className="text-center">
                         <h2 className="text-xl font-semibold text-gray-800 mb-2 poppins-font">User
@@ -308,7 +308,7 @@ function Profile({params}) {
 
     return (
         <>
-            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
+            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[85px]">
 
                 {/* Fixed bottom ticker */}
                 <div style={{

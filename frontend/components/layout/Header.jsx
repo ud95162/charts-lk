@@ -6,6 +6,7 @@ import Link from "next/link";
 import Login from "@/components/popups/Login";
 import Register from "@/components/popups/Register";
 import SearchBar from "@/components/home/SearchBar";
+import CategoryNavBar from "@/components/home/CategoryNavBar";
 
 function Header() {
     const pathName = usePathname();
@@ -145,6 +146,7 @@ function Header() {
                         <HeaderNav text="About" path="/about" isCurrent={pathName === "/about"} />
                         <HeaderNav text="Research" path="/research" isCurrent={pathName === "/research"} />
                         <HeaderNav text="Contact" path="/contact" isCurrent={pathName === "/contact"} />
+                        <SearchBar/>
                     </div>
 
                     <div className="flex flex-row items-center md:gap-2 lg:gap-[48px]">
@@ -211,6 +213,7 @@ function Header() {
                     </div>
                 </div>
 
+
                 {/* Mobile Header */}
                 <div className="md:hidden flex justify-between items-center px-4 py-4 h-[80px] bg-[#031422] z-50 w-full">
 
@@ -230,6 +233,12 @@ function Header() {
                         width={20}
                         onClick={toggleMobileMenu}
                     />
+                </div>
+
+                <div className=" bg-[#ffffff] w-full ">
+                    <div className="hidden md:flex justify-end  relative md:mx-[15px] lg:mx-[45px]   ">
+                        <CategoryNavBar />
+                    </div>
                 </div>
             </div>
 
