@@ -236,7 +236,7 @@ function Header() {
                 </div>
 
                 <div className=" bg-[#ffffff] w-full ">
-                    <div className="hidden md:flex justify-end  relative md:mx-[15px] lg:mx-[45px]   ">
+                    <div className=" md:flex justify-end  relative md:mx-[15px] lg:mx-[45px]   ">
                         <CategoryNavBar />
                     </div>
                 </div>
