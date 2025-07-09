@@ -54,7 +54,7 @@ function CategoryPage({ params }) {
     }, []);
 
     useEffect(() => {
-        if (category?.id) {
+        if (typeof category?.id === "number") {
             fetchCharts();
         }
     }, [category]);
@@ -117,12 +117,19 @@ function CategoryPage({ params }) {
                         <div className="mt-6 text-gray-500 text-sm">Loading charts...</div>
                     ) : (
                         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                            {charts.map((chart, index) => (
-                                <ChartCard chart={chart} key={index} />
-                            ))}
+                            {charts.length === 0 ? (
+                                <div className="text-center text-gray-500 text-sm md:text-base lg:text-lg col-span-full min-h-[200px] flex items-center justify-center px-4">
+                                    No charts available in this category.
+                                </div>
+                            ) : (
+                                charts.map((chart, index) => (
+                                    <ChartCard chart={chart} key={index} />
+                                ))
+                            )}
                         </div>
                     )}
                 </div>
+
 
             </div>
         </div>

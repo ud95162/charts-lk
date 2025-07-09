@@ -196,7 +196,7 @@ const IndividualUsers = () => {
                                         <td>{user.address}</td>
                                         <td>{user.city}</td>
                                         <td>{user.country}</td>
-                                        <td>{user.subscribed ? "Yes" : "No"}</td>
+                                        <td className="text-center">{user.subscribed ? "Yes" : "No"}</td>
                                         <td>
                                             <div className="flex gap-2">
                                                 <button

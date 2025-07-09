@@ -110,23 +110,23 @@ WHERE subscribed = TRUE
   AND cancelAt <= NOW();
 
 
-CREATE EVENT IF NOT EXISTS update_subscription_dates
-ON SCHEDULE EVERY 1 MINUTE
-DO
-UPDATE user
-SET
-    subsUpdateAt = NOW(),
-    renewAt = CASE
-                  WHEN subsPlan = 'weekly' THEN DATE_ADD(NOW(), INTERVAL 1 WEEK)
-                  WHEN subsPlan = 'monthly' THEN DATE_ADD(NOW(), INTERVAL 1 MONTH)
-                  WHEN subsPlan = 'quarterly' THEN DATE_ADD(NOW(), INTERVAL 3 MONTH)
-                  WHEN subsPlan = 'annually' THEN DATE_ADD(NOW(), INTERVAL 1 YEAR)
-                  ELSE renewAt
-        END
-WHERE subscribed = TRUE
-  AND renewAt IS NOT NULL
-  AND renewAt <= NOW()
-  AND cancelled = FALSE;
+-- CREATE EVENT IF NOT EXISTS update_subscription_dates
+-- ON SCHEDULE EVERY 1 MINUTE
+-- DO
+-- UPDATE user
+-- SET
+--     subsUpdateAt = NOW(),
+--     renewAt = CASE
+--                   WHEN subsPlan = 'weekly' THEN DATE_ADD(NOW(), INTERVAL 1 WEEK)
+--                   WHEN subsPlan = 'monthly' THEN DATE_ADD(NOW(), INTERVAL 1 MONTH)
+--                   WHEN subsPlan = 'quarterly' THEN DATE_ADD(NOW(), INTERVAL 3 MONTH)
+--                   WHEN subsPlan = 'annually' THEN DATE_ADD(NOW(), INTERVAL 1 YEAR)
+--                   ELSE renewAt
+--         END
+-- WHERE subscribed = TRUE
+--   AND renewAt IS NOT NULL
+--   AND renewAt <= NOW()
+--   AND cancelled = FALSE;
 
 -- SET GLOBAL event_scheduler = ON;
 --

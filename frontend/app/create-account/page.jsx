@@ -197,6 +197,7 @@ function CreateAccount(props) {
                 window.payhere.onCompleted = async function (orderId) {
                     console.log("✅ Payment completed. OrderID:", orderId);
                     toast.success("Payment was successfully!");
+                    sessionStorage.setItem('showLoginAfterPayment', 'true');
                     window.location.href = `/`;
                 };
 
@@ -490,7 +491,8 @@ function CreateAccount(props) {
                                                 ? "per month"
                                                 : planObj.plan === "yearly"
                                                     ? "per year"
-                                                    : "per quarter"}
+                                                    : planObj.plan === "quarterly"
+                                                        ? "per quarter" : "per week"}
                                         </div>
                                     </div>
 
