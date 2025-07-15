@@ -1,4 +1,4 @@
-//app/layout.js
+//app/layout.jsx
 import React from "react";
 import {Inter, Poppins, Roboto, Roboto_Condensed} from "next/font/google";
 import {Toaster} from "react-hot-toast";

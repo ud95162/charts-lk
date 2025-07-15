@@ -5,6 +5,7 @@ import { withCors } from "@/lib/cors";
 
 export async function POST(req) {
     try {
+        console.log("...................//api/payhere/update/notify.......................")
         console.log("📥 Received PayHere notify request");
 
         const rawBody = await req.text();
@@ -47,9 +48,6 @@ export async function POST(req) {
         console.log("📆 Subscription update at:", subsUpdateAt);
 
         switch (data.subscriptionPlan) {
-            case "weekly":
-                renewAt.setDate(renewAt.getDate() + 7);
-                break;
             case "monthly":
                 renewAt.setMonth(renewAt.getMonth() + 1);
                 break;

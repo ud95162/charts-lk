@@ -17,7 +17,13 @@ function CategoryPage({ params }) {
     const fetchCategory = async () => {
         setLoadingCategory(true);
         try {
-            const response = await fetch(`${baseUrl}/api/categories/slug/${slug}`);
+            const response = await fetch(`${baseUrl}/api/categories/slug/${slug}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'ngrok-skip-browser-warning': 'true',
+                },
+            });
             const data = await response.json();
             if (response.ok) {
                 setCategory(data);

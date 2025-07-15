@@ -27,6 +27,8 @@ const nextConfig = {
 
         ],
     },
+    allowedDevOrigins: ['f4c4946e7a4a.ngrok-free.app'], // or whatever your ngrok URL is
+
 };
 
 export default nextConfig;
