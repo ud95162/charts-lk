@@ -84,7 +84,11 @@ function Login({onClose, registerOpen}) {
 
                 // Dispatch a custom event to notify Header component
                 window.dispatchEvent(new CustomEvent('authStateChanged', {
-                    detail: { isAuthenticated: true, username: user.firstname }
+                    detail: {
+                        isAuthenticated: true,
+                        username: user.firstname,
+                        userId: user.id
+                    }
                 }));
 
                 onClose();

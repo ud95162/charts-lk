@@ -15,7 +15,13 @@ export default function CategoryNavBar() {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await fetch(`${baseUrl}/api/categories/all`);
+                const response = await fetch(`${baseUrl}/api/categories/all`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'ngrok-skip-browser-warning': 'true',
+                    },
+                });
                 const data = await response.json();
                 if (response.ok) {
                     setCategories(data.data);

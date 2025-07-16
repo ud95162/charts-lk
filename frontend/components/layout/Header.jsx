@@ -57,6 +57,7 @@ function Header() {
             if (e.detail) {
                 setIsAuthenticated(e.detail.isAuthenticated);
                 setUser(e.detail.username || null);
+                setUserId(e.detail.userId || null);  // Add this line
             } else {
                 checkAuth();
             }
@@ -104,12 +105,17 @@ function Header() {
         try {
             localStorage.removeItem('authToken');
             localStorage.removeItem('username');
+            localStorage.removeItem('userId');
 
             setIsAuthenticated(false);
             setUser(null);
 
             window.dispatchEvent(new CustomEvent('authStateChanged', {
-                detail: { isAuthenticated: false, username: null }
+                detail: {
+                    isAuthenticated: false,
+                    username: null,
+                    userId: null
+                }
             }));
 
             router.push('/');

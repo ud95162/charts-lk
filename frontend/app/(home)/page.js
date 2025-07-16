@@ -18,19 +18,97 @@ export default function Home() {
 
   const chartDisplayRef = useRef(null);
 
+  // const fetchLatestChart = async () => {
+  //   try {
+  //     console.log("Fetching latest chart...");
+  //     const res = await fetch(`${baseUrl}/api/charts/encrypted?page=1&limit=10`);
+  //     // const data = await response.json();
+  //     // console.log(data);
+  //     // const chartsData = data.data;
+  //     // if (response.ok) {
+  //     //   setCharts(chartsData);
+  //     //   setLatestCharts(chartsData.slice(0, 4));
+  //     // } else {
+  //     //   console.error("Failed to fetch latest chart");
+  //     // }
+  //     const text = await res.text();
+  //     console.log(text)
+  //     try {
+  //       const data = JSON.parse(text);
+  //       console.log("✅ Parsed JSON:", data);
+  //
+  //       const chartsData = data.data;
+  //       setCharts(chartsData);
+  //       setLatestCharts(chartsData.slice(0, 4));
+  //
+  //     }
+  //     catch (e) {
+  //       console.error("❌ Not valid JSON. Response was:");
+  //       console.error(text); // This will show you the HTML or error message
+  //     }
+  //     if (!res.ok) {
+  //       const errText = await res.text();
+  //       console.log(errText);
+  //       console.error('Bad response:', res.status, errText);
+  //       return;
+  //     }
+  //     else{
+  //       console.log("res.json(): ", await res.json());
+  //     }
+  //   } catch (error) {
+  //     console.error("Error fetching charts:", error);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+  // Enhanced fetchLatestChart with comprehensive debugging
   const fetchLatestChart = async () => {
     try {
-      const response = await fetch(`${baseUrl}/api/charts/encrypted?page=1&limit=10`);
-      const data = await response.json();
-      const chartsData = data.data;
-      if (response.ok) {
-        setCharts(chartsData);
-        setLatestCharts(chartsData.slice(0, 4));
-      } else {
-        console.error("Failed to fetch latest chart");
+      console.log("🔍 Debug Info:");
+      console.log("Base URL:", baseUrl);
+      console.log("Full URL:", `${baseUrl}/api/charts/encrypted?page=1&limit=10`);
+
+      const response = await fetch(`${baseUrl}/api/charts/encrypted?page=1&limit=10`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'ngrok-skip-browser-warning': 'true',
+        },
+      });
+
+      console.log("📊 Response Info:");
+      console.log("Status:", response.status);
+      console.log("Headers:", Object.fromEntries(response.headers.entries()));
+
+      // Check if response is HTML (ngrok warning page)
+      const contentType = response.headers.get('content-type');
+      console.log("Content-Type:", contentType);
+
+      if (contentType && contentType.includes('text/html')) {
+        console.error("❌ Received HTML instead of JSON - ngrok warning page detected");
+        const htmlText = await response.text();
+        console.log("HTML content:", htmlText.substring(0, 200) + "...");
+        return;
       }
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("❌ HTTP Error:", response.status, errorText);
+        return;
+      }
+
+      const data = await response.json();
+      console.log("✅ Successfully parsed JSON:", data);
+
+      const chartsData = data.data;
+      setCharts(chartsData);
+      setLatestCharts(chartsData.slice(0, 4));
+
     } catch (error) {
-      console.error("Error fetching charts:", error);
+      console.error("❌ Fetch Error:", error);
+      console.error("Error type:", error.constructor.name);
+      console.error("Error message:", error.message);
     } finally {
       setLoading(false);
     }
@@ -69,7 +147,13 @@ export default function Home() {
 
   const fetchRecentCharts = async () => {
     try {
-      const response = await fetch(`${baseUrl}/api/latest-from-each`);
+      const response = await fetch(`${baseUrl}/api/latest-from-each`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'ngrok-skip-browser-warning': 'true',
+        },
+      });
       const data = await response.json();
       if (response.ok) {
         setRecentCharts(data);
@@ -82,6 +166,7 @@ export default function Home() {
   }
 
   useEffect(() => {
+    console.log("base url: ", baseUrl);
     fetchLatestChart();
     fetchRecentCharts();
   }, []);
