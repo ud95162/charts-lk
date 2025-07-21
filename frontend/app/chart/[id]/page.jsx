@@ -4,6 +4,8 @@ import TickerCarousel from "@/components/home/TickerCarousel";
 import Image from "next/image";
 import Login from "@/components/popups/Login";
 import Register from "@/components/popups/Register";
+import {router} from "next/client";
+import {useRouter} from "next/navigation";
 
 function ChartPage({params}) {
     const {id} = use(params);
@@ -13,7 +15,7 @@ function ChartPage({params}) {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isSubscribed, setIsSubscribed] = useState(false);
     const [cancelAt, setCancelAt] = useState(null);
-
+    const router = useRouter();
     // State for popups
     const [showLogin, setShowLogin] = useState(false);
     const [showRegister, setShowRegister] = useState(false);
@@ -141,6 +143,12 @@ function ChartPage({params}) {
         setShowLogin(true);
     };
 
+    const handleUpgradeSubscription = () => {
+        setShowRegister(false);
+        setShowLogin(false);
+        router.push(`/profile/${localStorage.getItem('userId')}`);
+    };
+
     const handleRegisterClick = () => {
         setShowLogin(false); // Close login if open
         setShowRegister(true);
@@ -249,12 +257,11 @@ function ChartPage({params}) {
                             </div>
 
                             <div className="flex flex-col">
-                                {!isSubscribed &&  <div
-                                    className="lato-font font-regular text-[11px] md:text-[16px] break-words leading-[18px] md:leading-[26px] line-clamp-2 overflow-hidden"
-                                >
-                                    {chart.smallDescription}
-                                </div>
-                                }
+                                {/*<div*/}
+                                {/*    className="lato-font font-regular text-[11px] md:text-[16px] break-words leading-[18px] md:leading-[26px] line-clamp-2 overflow-hidden"*/}
+                                {/*>*/}
+                                {/*    {chart.smallDescription}*/}
+                                {/*</div>*/}
 
                                 {isSubscribed ? (
                                     <div
@@ -307,12 +314,22 @@ function ChartPage({params}) {
                                             To read exclusive analytical charts be a member by
                                             subscribing
                                         </div>
-                                        <div
-                                            className="primary-button cursor-pointer"
-                                            onClick={handleLoginClick}
-                                        >
-                                            Login
-                                        </div>
+                                        {isAuthenticated ? (
+                                                <div
+                                                    className="primary-button cursor-pointer"
+                                                    onClick={handleUpgradeSubscription}
+                                                >
+                                                    Upgrade Your Subscription
+                                                </div>
+                                        ):
+                                            (
+                                                <div
+                                                    className="primary-button cursor-pointer"
+                                                    onClick={handleLoginClick}
+                                                >
+                                                    Login
+                                                </div>
+                                            )}
                                     </div>
                                 )}
                             </div>

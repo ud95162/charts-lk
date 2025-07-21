@@ -35,11 +35,13 @@ function Header() {
                 } else {
                     setIsAuthenticated(false);
                     setUser(null);
+                    setUserId(null);
                 }
             } catch (error) {
                 console.error('Error parsing user data:', error);
                 setIsAuthenticated(false);
                 setUser(null);
+                setUserId(null);
             }
         };
 
@@ -47,7 +49,7 @@ function Header() {
 
         // Listen for storage changes (in case user logs in/out in another tab)
         const handleStorageChange = (e) => {
-            if (e.key === 'authToken' || e.key === 'username') {
+            if (e.key === 'authToken' || e.key === 'username' || e.key === 'userId') {
                 checkAuth();
             }
         };
@@ -57,6 +59,7 @@ function Header() {
             if (e.detail) {
                 setIsAuthenticated(e.detail.isAuthenticated);
                 setUser(e.detail.username || null);
+                setUserId(e.detail.userId || null);
                 setUserId(e.detail.userId || null);  // Add this line
             } else {
                 checkAuth();
@@ -66,13 +69,20 @@ function Header() {
         window.addEventListener('storage', handleStorageChange);
         window.addEventListener('authStateChanged', handleAuthStateChange);
 
+        const shouldShowLogin = sessionStorage.getItem('showLoginAfterPayment');
+        if (shouldShowLogin === 'true') {
+            setShowLogin(true);
+
+            sessionStorage.removeItem('showLoginAfterPayment');
+        }
+
         return () => {
             window.removeEventListener('storage', handleStorageChange);
             window.removeEventListener('authStateChanged', handleAuthStateChange);
         };
     }, []);
 
-    const HeaderNav = ({ text, path, isCurrent, onClick }) => {
+    const HeaderNav = ({text, path, isCurrent, onClick}) => {
         return (
             <Link
                 href={path}
@@ -109,6 +119,7 @@ function Header() {
 
             setIsAuthenticated(false);
             setUser(null);
+            setUserId(null);
 
             window.dispatchEvent(new CustomEvent('authStateChanged', {
                 detail: {
@@ -138,7 +149,8 @@ function Header() {
             {/* Main Header */}
             <div className="md:bg-[#031422] h-fit w-full fixed top-0 z-20">
                 {/* Desktop Header */}
-                <div className="hidden md:flex flex-row justify-between items-center md:mx-[15px] lg:mx-[45px] py-[30px]">
+                <div
+                    className="hidden md:flex flex-row justify-between items-center md:mx-[15px] lg:mx-[45px] py-[30px]">
                     <div onClick={() => router.push("/")} className="cursor-pointer">
                         <Image
                             src="/logo-dark.png"
@@ -160,24 +172,24 @@ function Header() {
                             <>
                                 {/* User Icon as a navigation link */}
                                 {userId && (
-
-                                    <Link href={`/profile/${userId}`} className="p-2 text-gray-300 hover:text-gray-100 transition-colors duration-200">
-                                    <svg
-                                        width="24"
-                                        height="24"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    >
-                                        <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
-                                        <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
-                                        <circle cx="12" cy="7" r="4" />
-                                    </svg>
-                                </Link>
-                                    )}
+                                    <Link href={`/profile/${userId}`}
+                                          className="p-2 text-gray-300 hover:text-gray-100 transition-colors duration-200">
+                                        <svg
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+                                            <path d="M20 21v-2a4 4 0 0 0-3-3.87"/>
+                                            <path d="M4 21v-2a4 4 0 0 1 3-3.87"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                    </Link>
+                                )}
                                 <div
                                     className="text-[14px] text-white poppins-font font-medium border-1 border-white px-[20px] py-[10px] rounded-[6px] min-w-[100px] text-center cursor-pointer hover:bg-red-500 hover:border-red-500 transition-all duration-300 flex items-center justify-center gap-2"
                                     onClick={handleLogout}
@@ -219,11 +231,10 @@ function Header() {
                     </div>
                 </div>
 
-
                 {/* Mobile Header */}
-                <div className="md:hidden flex justify-between items-center px-4 py-4 h-[80px] bg-[#031422] z-50 w-full">
-
-                <div onClick={() => router.push("/")} className="cursor-pointer">
+                <div
+                    className="md:hidden flex justify-between items-center px-4 py-4 h-[80px] bg-[#031422] z-50 w-full">
+                    <div onClick={() => router.push("/")} className="cursor-pointer">
                         <Image
                             src="/logo-dark.png"
                             alt="Charts.lk"
@@ -262,7 +273,10 @@ function Header() {
             >
                 {/* Mobile Menu Header */}
                 <div className="flex justify-between items-center px-4 py-4">
-                    <div onClick={() => { router.push("/"); closeMobileMenu(); }} className="cursor-pointer">
+                    <div onClick={() => {
+                        router.push("/");
+                        closeMobileMenu();
+                    }} className="cursor-pointer">
                         <Image
                             src="/logo-dark.png"
                             alt="Charts.lk"
@@ -280,12 +294,12 @@ function Header() {
                 </div>
 
                 <div className="p-[33px]">
-
                     {/* Search Bar */}
                     <SearchBar mobile={true}/>
 
                     {/* Navigation Links */}
-                    <div className=" flex flex-col gap-[48px] justify-start text-start w-fit my-[40px]">
+                    <div
+                        className=" flex flex-col gap-[48px] justify-start text-start w-fit my-[40px]">
                         <HeaderNav
                             text="Home"
                             path="/"
@@ -318,23 +332,24 @@ function Header() {
                             <div className=" flex flex-row items-center justify-between gap-5">
                                 {/* User Icon as a navigation link */}
                                 {userId && (
-                                    <Link href={`/profile/${userId}`}  className="p-2 text-gray-300 hover:text-gray-100 transition-colors duration-200">
-                                    <svg
-                                        width="24"
-                                        height="24"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    >
-                                        <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
-                                        <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
-                                        <circle cx="12" cy="7" r="4" />
-                                    </svg>
-                                </Link>
-                                    )}
+                                    <Link href={`/profile/${userId}`}
+                                          className="p-2 text-gray-300 hover:text-gray-100 transition-colors duration-200">
+                                        <svg
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+                                            <path d="M20 21v-2a4 4 0 0 0-3-3.87"/>
+                                            <path d="M4 21v-2a4 4 0 0 1 3-3.87"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                    </Link>
+                                )}
                                 <button
                                     className="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition-colors duration-200 flex items-center justify-center gap-2"
                                     onClick={handleLogout}

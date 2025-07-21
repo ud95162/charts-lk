@@ -21,7 +21,7 @@ function ChartCard({chart}) {
                     alt={chart.title}
                     width={360}
                     height={219}
-                    className="max-h-[219px] transition-transform duration-500 ease-in-out hover:scale-95 border-0"
+                    className="max-h-[219px] transition-transform duration-500 ease-in-out hover:scale-95 border-0 text-white"
                 />
             </div>
 

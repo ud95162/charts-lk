@@ -1,142 +1,158 @@
-import { NextResponse } from "next/server";
+// /api/payhere/notify.js or .ts
 import db from "@/lib/db";
+import {NextResponse} from "next/server";
 import {withCors} from "@/lib/cors";
 
 export async function POST(req) {
     try {
         const rawBody = await req.text();
+        console.log("📨 Raw PayHere POST Body:\n", rawBody);
+
         const params = new URLSearchParams(rawBody);
 
-        for (const [key, value] of params.entries()) {
-            console.log(` - ${key}: ${value}`);
-        }
         const subscriptionId = params.get("subscription_id");
         const userRef = params.get("custom_1");
+        const statusCode = params.get("status_code");
+        const recurring = params.get("recurring");
+        const messageType = params.get("message_type");
+        const nextDate = params.get("item_rec_date_next");
+        const itemRecStatus = params.get("item_rec_status");
 
-        const userToSave = await db.executeQuery({
-            query: `SELECT * FROM pending_users WHERE user_ref = ?`,
-            values: [userRef]
-        })
+        console.log("📩 PayHere Webhook Received");
+        console.log("🔐 Status Code:", statusCode);
+        console.log("🔁 Recurring:", recurring);
+        console.log("🧾 Message Type:", messageType);
+        console.log("🧠 userRef:", userRef);
+        console.log("📬 subscriptionId:", subscriptionId);
+        console.log("📅 next billing date:", nextDate);
+        console.log("📉 item_rec_status:", itemRecStatus);
 
-        if (!userToSave || userToSave.length === 0) {
-            return withCors(NextResponse.json(
-                { message: "No user to save" },
-                { status: 400 }
-            ));
+
+        // ❌ Handle failed payment
+        if (
+            messageType === "RECURRING_INSTALLMENT_FAILED" &&
+            itemRecStatus === "-1"
+        ){
+            console.warn("❌ Payment failed. Updating subscription as inactive...");
+            await db.executeQuery({
+                query: `UPDATE user SET subscribed = false, subsUpdateAt = NOW() WHERE subscriptionId = ?`,
+                values: [subscriptionId]
+            });
+            return withCors(NextResponse.json({ message: "Subscription payment failed" }, { status: 200 }));
         }
 
-        const user = userToSave[0];
-
-        // Debug: Log the entire user object to see what we're working with
-        console.log("🔍 Retrieved user from pending_users:", JSON.stringify(user, null, 2));
-
-        const subsUpdateAt = new Date();
-
-        let renewAt = new Date(subsUpdateAt);
-        if (user.subscription_plan === "weekly") {
-            renewAt.setDate(renewAt.getDate() + 7);
-        } else if (user.subscription_plan === "monthly") {
-            renewAt.setMonth(renewAt.getMonth() + 1);
-        } else if (user.subscription_plan === "quarterly") {
-            renewAt.setMonth(renewAt.getMonth() + 3);
-        } else if (user.subscription_plan === "yearly") {
-            renewAt.setFullYear(renewAt.getFullYear() + 1);
-        }
-
-        // Prepare values with explicit null checking
-        const insertValues = [
-            user.email,
-            user.password_hash,
-            user.first_name,
-            user.last_name,
-            user.phone_number ?? null,
-            user.company_name ?? null,
-            user.address ?? null,
-            user.city ?? null,
-            user.country ?? null,
-            true,
-            user.subscription_plan,
-            renewAt,
-            subsUpdateAt,
-            "user",
-            "individual",
-            subscriptionId
-        ];
-
-        // Debug: Log each value with its index to identify undefined values
-        console.log("🔍 Insert values debug:");
-        insertValues.forEach((value, index) => {
-            const fieldNames = [
-                'email', 'password_hash', 'firstname', 'lastname', 'phone_number',
-                'company_name', 'address', 'city', 'country', 'subscribed',
-                'subscription_plan', 'renewAt', 'subsUpdateAt', 'role', 'type', 'subscriptionId'
-            ];
-            console.log(`  [${index}] ${fieldNames[index]}: ${value} (type: ${typeof value})`);
-            if (value === undefined) {
-                console.error(`❌ FOUND UNDEFINED VALUE at index ${index} (${fieldNames[index]})`);
+        // Helper function to create renewAt with PayHere date but current time
+        const createRenewAtDate = (nextDateString) => {
+            if (!nextDateString) {
+                return new Date();
             }
+
+            const now = new Date();
+            const nextDateObj = new Date(nextDateString);
+
+            // Create new date with PayHere's date but current time
+            return new Date(
+                nextDateObj.getFullYear(),
+                nextDateObj.getMonth(),
+                nextDateObj.getDate(),
+                now.getHours(),
+                now.getMinutes(),
+                now.getSeconds(),
+                now.getMilliseconds()
+            );
+        };
+
+        // ✅ Check if user exists (already subscribed before)
+        const user = await db.executeQuery({
+            query: "SELECT * FROM user WHERE subscriptionId = ?",
+            values: [subscriptionId]
         });
 
-        console.log("🔍 subscriptionId from params:", subscriptionId, "(type:", typeof subscriptionId, ")");
-        console.log("🔍 userRef from params:", userRef, "(type:", typeof userRef, ")");
+        if (user.length > 0) {
+            console.log("🔁 Existing user found. Updating subscription renewal info...");
+            const plan = user[0].subsPlan;
+            const subsUpdateAt = new Date();
+            let renewAt = createRenewAtDate(nextDate);
 
-        const result = await db.executeQuery({
-            query: `
-                INSERT INTO user (
-                    email,
-                    password,
-                    firstname,
-                    lastname,
-                    phoneNumber,
-                    companyName,
-                    address,
-                    city,
-                    country,
-                    subscribed,
-                    subsPlan,
-                    renewAt,
-                    subsUpdateAt,
-                    role,
-                    type,
-                    subscriptionId,
-                    createdAt,
-                    updatedAt
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?,?, NOW(), NOW())
-            `,
-            values: insertValues,
-        });
+            console.log("🔄 Plan:", plan);
+            console.log("🕓 Renew At:", renewAt);
+            console.log("📆 subsUpdateAt:", subsUpdateAt);
 
-        const newUserQuery = await db.executeQuery({
-            query: "SELECT * FROM user WHERE id = ?",
-            values: [result.insertId],
-        });
+            await db.executeQuery({
+                query: `
+                    UPDATE user
+                    SET subscribed = true, subsUpdateAt = NOW(), renewAt = ?
+                    WHERE subscriptionId = ?
+                `,
+                values: [renewAt, subscriptionId]
+            });
 
-        const newUser = newUserQuery[0];
+            return withCors(NextResponse.json({ message: "Subscription updated" }, { status: 200 }));
+        } else {
+            console.log("🆕 First-time payment detected. Creating new user from pending_users...");
 
-        if (!newUser) {
-            return withCors(NextResponse.json(
-                { error: "Failed to retrieve created user" },
-                { status: 500 }
-            ));
+            const pending = await db.executeQuery({
+                query: `SELECT * FROM pending_users WHERE user_ref = ?`,
+                values: [userRef]
+            });
+
+            if (pending.length === 0) {
+                console.warn("🚫 No matching pending user found for userRef:", userRef);
+                return withCors(NextResponse.json({ message: "Pending user not found" }, { status: 404 }));
+            }
+
+            const u = pending[0];
+            console.log("🧑 Creating user:", u.email);
+
+            const subsUpdateAt = new Date();
+            let renewAt = createRenewAtDate(nextDate);
+
+            const insertValues = [
+                u.email,
+                u.password_hash,
+                u.first_name,
+                u.last_name,
+                u.phone_number,
+                u.company_name,
+                u.address,
+                u.city,
+                u.country,
+                true,
+                u.subscription_plan,
+                renewAt,
+                subsUpdateAt,
+                "user",
+                "individual",
+                subscriptionId
+            ];
+
+            console.log("📥 Insert Values:", insertValues);
+
+            const result = await db.executeQuery({
+                query: `
+                    INSERT INTO user (
+                        email, password, firstname, lastname, phoneNumber, companyName,
+                        address, city, country, subscribed, subsPlan, renewAt, subsUpdateAt,
+                        role, type, subscriptionId, createdAt, updatedAt
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
+                `,
+                values: insertValues
+            });
+
+            console.log("✅ User inserted. ID:", result.insertId);
+
+            await db.executeQuery({
+                query: `DELETE FROM pending_users WHERE user_ref = ?`,
+                values: [userRef]
+            });
+
+            console.log("🧹 Deleted user from pending_users:", userRef);
+
+            return withCors(NextResponse.json({ message: "User created from first payment" }, { status: 201 }));
         }
-
-        // Delete the user from pending_users table after successful creation
-        await db.executeQuery({
-            query: "DELETE FROM pending_users WHERE user_ref = ?",
-            values: [userRef]
-        });
-
-        // Return success
-        return withCors(NextResponse.json({
-            message: "User created successfully",
-            user: newUser
-        }, { status: 201 }));
-
-    } catch (error) {
-        console.error("❌ PayHere notify error:", error);
-        return withCors(NextResponse.json({
-            message: "Failed to process notification"
-        }, { status: 500 }));
+    } catch (err) {
+        console.error("❌ PayHere notify error:", err);
+        return withCors(NextResponse.json({ message: "Webhook handler error" }, { status: 500 }));
     }
 }

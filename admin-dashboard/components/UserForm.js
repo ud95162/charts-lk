@@ -159,8 +159,15 @@ const UserForm = ({ onSuccess, onCancel }) => {
                 },
                 body: JSON.stringify(formData)
             })
-            if (onSuccess) onSuccess(formData);
-            toast.success('User created successfully.');
+            console.log(response)
+            if(response.ok){
+                onSuccess(formData)
+                toast.success('User created successfully.');
+            }else{
+                const errorData = await response.json();
+                toast.error(errorData.error || "Something went wrong");
+            }
+
         } catch (error) {
             toast.error(error.message || 'Submit failed.');
         } finally {

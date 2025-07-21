@@ -166,11 +166,11 @@ export default function AdminLogin() {
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
               {/* Email Field */}
               <div className="charts-form-group">
-                <label htmlFor="email" className="charts-form-label text-gray-200">
+                <label htmlFor="email" className="charts-form-label ">
                   Email Address
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
                     <FontAwesomeIcon icon={faUser} className="text-gray-400" />
                   </div>
                   <input
@@ -197,7 +197,7 @@ export default function AdminLogin() {
                   Password
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
                     <FontAwesomeIcon icon={faLock} className="text-gray-400" />
                   </div>
                   <input

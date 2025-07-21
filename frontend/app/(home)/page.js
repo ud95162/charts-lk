@@ -238,32 +238,35 @@ export default function Home() {
                   {currentChart.title}
                 </div>
 
-                <div className="block md:hidden flex-shrink-0 my-[16px] md:my-0">
-                  <Image
-                      src={currentChart.imageURL}
-                      alt={currentChart.title}
-                      width={250}
-                      height={152}
-                      className="rounded-[8px] w-full max-w-[250px]"
-                  />
-                </div>
+                        {/* Mobile Image */}
+                        <div className="block md:hidden flex-shrink-0 my-[16px] md:my-0">
+                            <Image
+                                src={currentChart.imageURL}
+                                alt={currentChart.title}
+                                width={250}
+                                height={152}
+                                className="rounded-[8px] w-full max-w-[250px]"
+                                priority
+                            />
+                        </div>
 
-                <div
-                    className="mt-0 md:mt-5 lg:mt-12 lato-font font-regular text-[10px] md:text-[16px] break-words leading-[18px] md:leading-[26px] line-clamp-2 overflow-hidden"
-                >
-                  {currentChart.smallDescription}
+                        <div className="mt-0 md:mt-5 lg:mt-12 lato-font font-regular text-[10px] md:text-[16px] break-words leading-[18px] md:leading-[26px] overflow-hidden">
+                            {currentChart.smallDescription}
+                        </div>
+
+                        <div className="flex justify-end mt-3 lg:mt-0 lg:absolute lg:bottom-0 lg:right-0">
+                            <button
+                                className="primary-button"
+                                onClick={() => router.push(`/chart/${currentChart.id}`)}
+                            >
+                                Read More
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <div className="flex justify-end mt-3 lg:mt-0 lg:absolute lg:bottom-0 lg:right-0">
-                  <button
-                      className="primary-button"
-                      onClick={() => router.push(`/chart/${currentChart.id}`)}
-                  >Read More</button>
-                </div>
-              </div>
-            </div>
-        ) : (
-            <div className="text-center text-red-500">No chart data available</div>
-        )}
+            ) : (
+                <div className="text-center text-red-500">No chart data available</div>
+            )}
 
         {/* Navigation Controls */}
         {latestCharts.length > 1 && (
