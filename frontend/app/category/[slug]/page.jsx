@@ -15,45 +15,79 @@ function CategoryPage({ params }) {
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
     const fetchCategory = async () => {
+        console.log("Fetching category...");
         setLoadingCategory(true);
         try {
-            const response = await fetch(`${baseUrl}/api/categories/slug/${slug}`, {
+            const url = `${baseUrl}/api/categories/slug/${slug}`;
+            console.log("Request URL:", url);
+
+            const response = await fetch(url, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
                     'ngrok-skip-browser-warning': 'true',
                 },
             });
+
+            console.log("Raw response:", response);
+
             const data = await response.json();
+            console.log("Parsed response data:", data);
+
             if (response.ok) {
+                console.log("Category fetch successful");
                 setCategory(data);
             } else {
-                console.error("Failed to fetch category");
+                console.error("Failed to fetch category. Status:", response.status);
             }
         } catch (error) {
             console.error("Error fetching category:", error);
         } finally {
             setLoadingCategory(false);
+            console.log("Category loading state set to false");
         }
     };
 
     const fetchCharts = async () => {
+        console.log("Fetching charts...");
         setLoadingCharts(true);
         try {
-            const response = await fetch(`${baseUrl}/api/categories/${category.id}/charts?page=1&limit=20`);
+            if (typeof category?.id === 'undefined' || category?.id === null) {
+                console.warn("Category ID is missing. Cannot fetch charts.");
+                setLoadingCharts(false);
+                return;
+            }
+
+            const url = `${baseUrl}/api/categories/${category.id}/charts?page=1&limit=20`;
+            console.log("Request URL:", url);
+
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'ngrok-skip-browser-warning': 'true',
+                },
+            });
+            console.log("Raw response:", response);
+
             const json = await response.json();
+            console.log("Parsed response JSON:", json);
+
             const data = json.data;
             if (response.ok) {
+                console.log("Charts fetch successful. Number of charts:", data.length);
                 setCharts(data);
             } else {
-                console.error("Failed to fetch charts");
+                console.error("Failed to fetch charts. Status:", response.status);
             }
         } catch (error) {
             console.error("Error fetching charts:", error);
         } finally {
             setLoadingCharts(false);
+            console.log("Charts loading state set to false");
         }
     };
+
 
     useEffect(() => {
         fetchCategory();

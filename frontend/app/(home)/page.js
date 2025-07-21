@@ -250,14 +250,14 @@ export default function Home() {
                             />
                         </div>
 
-                        <div className="mt-0 md:mt-5 lg:mt-12 lato-font font-regular text-[10px] md:text-[16px] break-words leading-[18px] md:leading-[26px] line-clamp-2 overflow-hidden">
+                        <div className="mt-0 md:mt-5 lg:mt-12 lato-font font-regular text-[10px] md:text-[16px] break-words leading-[18px] md:leading-[26px] overflow-hidden">
                             {currentChart.smallDescription}
                         </div>
 
                         <div className="flex justify-end mt-3 lg:mt-0 lg:absolute lg:bottom-0 lg:right-0">
                             <button
                                 className="primary-button"
-                                onClick={handleReadMore}
+                                onClick={() => router.push(`/chart/${currentChart.id}`)}
                             >
                                 Read More
                             </button>

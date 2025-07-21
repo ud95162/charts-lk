@@ -353,7 +353,7 @@ const CorporateUsers = () => {
                                     <button
                                         onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                                         disabled={currentPage === 1}
-                                        className="p-2 rounded-lg border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="p-2 rounded-lg cursor-pointer border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         <ChevronLeft size={16}/>
                                     </button>
@@ -362,7 +362,7 @@ const CorporateUsers = () => {
                                         <button
                                             key={page}
                                             onClick={() => setCurrentPage(page)}
-                                            className={`px-3 py-2 rounded-lg border transition-colors ${
+                                            className={`px-3 py-2 rounded-lg cursor-pointer border transition-colors ${
                                                 currentPage === page
                                                     ? 'bg-orange-500 text-white border-orange-500'
                                                     : 'hover:bg-gray-50'
@@ -375,7 +375,7 @@ const CorporateUsers = () => {
                                     <button
                                         onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
                                         disabled={currentPage === totalPages}
-                                        className="p-2 rounded-lg border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="p-2 rounded-lg cursor-pointer border hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         <ChevronRight size={16}/>
                                     </button>

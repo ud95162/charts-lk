@@ -92,7 +92,7 @@ export async function GET(request) {
         }
 
         // MySQL doesn't support placeholders for LIMIT and OFFSET in prepared statements
-        dataQuery += ` ORDER BY createdAt ASC LIMIT ${limit} OFFSET ${offset}`;
+        dataQuery += ` ORDER BY createdAt DESC LIMIT ${limit} OFFSET ${offset}`;
         // Don't push limit and offset to dataValues since we're using string interpolation
 
         // Debug logs

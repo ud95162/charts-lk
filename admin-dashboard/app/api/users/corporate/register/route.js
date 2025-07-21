@@ -45,6 +45,11 @@ export async function POST(request) {
             values: [email],
         });
 
+        const existingUserByPhoneNumber = await db.executeQuery({
+            query: "SELECT * FROM user WHERE phoneNumber = ?",
+            values: [phoneNumber],
+        })
+
         if (existingUser.length > 0) {
             return withCors(NextResponse.json(
                 { error: "An account with this email already exists." },
@@ -52,9 +57,15 @@ export async function POST(request) {
             ));
         }
 
+        if(existingUserByPhoneNumber.length > 0) {
+            return withCors(NextResponse.json(
+                {error: "An account with this phone number already exists." },
+                {status: 409}
+            ));
+        }
+
         // Hash password
         const hashedPassword = await bcrypt.hash(password, 8);
-
 
 
         // Insert new user

@@ -3,6 +3,12 @@ const nextConfig = {
     images: {
         remotePatterns: [
             {
+                protocol: 'https',
+                hostname: 'localhost',
+                port: '3001',
+                pathname: '/api/uploads/**',
+            },
+            {
                 protocol: 'http',
                 hostname: 'localhost',
                 port: '3001',
@@ -24,11 +30,13 @@ const nextConfig = {
                 hostname: 'firebasestorage.googleapis.com',
                 pathname: '/v0/**',
             },
-
+            {
+                protocol: 'https',
+                hostname: '*.ngrok-free.app',
+                pathname: '/**',
+            },
         ],
     },
-    allowedDevOrigins: ['f4c4946e7a4a.ngrok-free.app'], // or whatever your ngrok URL is
-
 };
 
 export default nextConfig;

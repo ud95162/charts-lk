@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS user (
     role VARCHAR(50),
     subsUpdateAt DATETIME,
     renewAt DATETIME,
-    subsPlan ENUM('weekly', 'monthly','quarterly', 'annually'),
+    subsPlan ENUM('weekly', 'monthly','quarterly', 'yearly'),
     subscribed BOOLEAN,
     subscriptionId VARCHAR(255),
     type ENUM('individual', 'corporate'),
@@ -121,7 +121,7 @@ SET
     renewAt = CASE
                   WHEN subsPlan = 'monthly' THEN DATE_ADD(NOW(), INTERVAL 1 MONTH)
                   WHEN subsPlan = 'quarterly' THEN DATE_ADD(NOW(), INTERVAL 3 MONTH)
-                  WHEN subsPlan = 'annually' THEN DATE_ADD(NOW(), INTERVAL 1 YEAR)
+                  WHEN subsPlan = 'yearly' THEN DATE_ADD(NOW(), INTERVAL 1 YEAR)
                   ELSE renewAt
         END
 WHERE subscribed = TRUE
@@ -138,6 +138,36 @@ SET subscribed = FALSE
 WHERE subsPlan = 'weekly'
   AND renewAt < NOW()
   AND subscribed = TRUE;
+
+INSERT INTO categories (id, slug, name, category_order, active)
+VALUES
+    (1, 'stock-market', 'Stock Market', 1, true),
+    (2, 'bank-&-finance', 'Bank & Finance', 2, true),
+    (3, 'interest-rates', 'Interest Rates', 3, true),
+    (4, 'exchange-rate', 'Exchange Rate', 4, true),
+    (5, 'economics', 'Economics', 5, true),
+    (6, 'social', 'Social', 6, true),
+    (7, 'energy', 'Energy', 7, true),
+    (8, 'tourism', 'Travel & Tourism', 8, true),
+    (9, 'construction', 'Construction', 9, true),
+    (10, 'health', 'Health', 10, true),
+    (11, 'other', 'Other', 11, true),
+    (12, 'global-indexes', 'Global Indexes', 12, true),
+    (13, 'political', 'Political', 13, true),
+    (14, 'opinion-polls', 'Opinion polls', 15, true),
+    (15, 'international', 'International', 16, true),
+    (16, 'imf-and-sri-lanka', 'IMF & Sri Lanka', 0, true);
+
+
+UPDATE categories SET id = 0 WHERE id = 16;
+
+
+INSERT INTO subscriptions (amount, plan)
+VALUES
+    (500.00, 'weekly'),
+    (1800.00, 'monthly'),
+    (5000.00, 'quarterly'),
+    (18000.00, 'yearly');
 
 
 -- SET GLOBAL event_scheduler = ON;

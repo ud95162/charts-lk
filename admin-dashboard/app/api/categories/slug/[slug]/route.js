@@ -1,5 +1,9 @@
 import db from "@/lib/db";
-import {withCors} from "@/lib/cors";
+import {handleOptions, withCors} from "@/lib/cors";
+
+export async function OPTIONS() {
+    return handleOptions();
+}
 
 export async function GET(request, { params }) {
     const {slug} = await params;
