@@ -17,9 +17,9 @@ async function setupDatabase() {
 
     // Create connection to MySQL server (without database)
     const connection = await mysql.createConnection({
-        host: process.env.MYSQL_HOST || "localhost",
-        user: process.env.MYSQL_USER || "root",
-        password: process.env.MYSQL_PASSWORD || "",
+        host: process.env.MYSQL_HOST || "127.0.0.1",
+        user: process.env.MYSQL_USER || "charts",
+        password: process.env.MYSQL_PASSWORD || "Charts@321",
         multipleStatements: true, // Important for running multiple SQL statements
     })
 

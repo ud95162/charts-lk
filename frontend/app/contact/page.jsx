@@ -17,7 +17,7 @@ function Contact(props) {
                 <TickerCarousel/>
             </div>
 
-            <div className="mx-[16px] lg:mx-[64px] py-[24px] my-[20px] lg:my-[50px]">
+            <div className="mx-[16px] lg:mx-[64px] py-[85px] my-[20px] lg:my-[50px]">
                 <div className="poppins-font capitalize font-medium text-[13px] md:text-[24px] text-[var(--footer-bottom-background)] text-center">
                     Contact Us
                 </div>

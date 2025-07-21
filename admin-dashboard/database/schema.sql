@@ -4,11 +4,11 @@ USE charts;
 
 CREATE TABLE IF NOT EXISTS user (
                                     id INT PRIMARY KEY AUTO_INCREMENT,
-                                    email VARCHAR(255) NOT NULL,
+                                    email VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     firstname VARCHAR(100),
     lastname VARCHAR(100),
-    phoneNumber VARCHAR(20),
+    phoneNumber VARCHAR(20) NOT NULL UNIQUE,
     companyName VARCHAR(255),
     address TEXT,
     city VARCHAR(100),
@@ -97,6 +97,8 @@ CREATE TABLE pending_users (
                                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE INDEX idx_renewAt ON user (renewAt);
+
 
 SET GLOBAL event_scheduler = ON;
 
@@ -110,23 +112,33 @@ WHERE subscribed = TRUE
   AND cancelAt <= NOW();
 
 
--- CREATE EVENT IF NOT EXISTS update_subscription_dates
--- ON SCHEDULE EVERY 1 MINUTE
--- DO
--- UPDATE user
--- SET
---     subsUpdateAt = NOW(),
---     renewAt = CASE
---                   WHEN subsPlan = 'weekly' THEN DATE_ADD(NOW(), INTERVAL 1 WEEK)
---                   WHEN subsPlan = 'monthly' THEN DATE_ADD(NOW(), INTERVAL 1 MONTH)
---                   WHEN subsPlan = 'quarterly' THEN DATE_ADD(NOW(), INTERVAL 3 MONTH)
---                   WHEN subsPlan = 'annually' THEN DATE_ADD(NOW(), INTERVAL 1 YEAR)
---                   ELSE renewAt
---         END
--- WHERE subscribed = TRUE
---   AND renewAt IS NOT NULL
---   AND renewAt <= NOW()
---   AND cancelled = FALSE;
+CREATE EVENT IF NOT EXISTS update_subscription_dates
+ON SCHEDULE EVERY 1 MINUTE
+DO
+UPDATE user
+SET
+    subsUpdateAt = NOW(),
+    renewAt = CASE
+                  WHEN subsPlan = 'monthly' THEN DATE_ADD(NOW(), INTERVAL 1 MONTH)
+                  WHEN subsPlan = 'quarterly' THEN DATE_ADD(NOW(), INTERVAL 3 MONTH)
+                  WHEN subsPlan = 'annually' THEN DATE_ADD(NOW(), INTERVAL 1 YEAR)
+                  ELSE renewAt
+        END
+WHERE subscribed = TRUE
+  AND renewAt IS NOT NULL
+  AND renewAt <= NOW()
+  AND cancelled = FALSE;
+
+
+CREATE EVENT IF NOT EXISTS expire_weekly_subscriptions
+ON SCHEDULE EVERY 1 MINUTE
+DO
+UPDATE user
+SET subscribed = FALSE
+WHERE subsPlan = 'weekly'
+  AND renewAt < NOW()
+  AND subscribed = TRUE;
+
 
 -- SET GLOBAL event_scheduler = ON;
 --

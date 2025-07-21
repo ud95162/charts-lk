@@ -21,7 +21,13 @@ function ChartPage({params}) {
     const fetchChart = async () => {
         setLoading(true);
         try {
-            const response = await fetch(`${baseUrl}/api/charts/encrypted/${id}`);
+            const response = await fetch(`${baseUrl}/api/charts/encrypted/${id}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'ngrok-skip-browser-warning': 'true',
+                },
+            });
             const data = await response.json();
             if (response.ok) {
                 setChart(data);
@@ -36,7 +42,13 @@ function ChartPage({params}) {
     }
 
     const fetchUser = async () => {
-        const response = await fetch(`${baseUrl}/api/users/${localStorage.getItem('userId')}`);
+        const response = await fetch(`${baseUrl}/api/users/${localStorage.getItem('userId')}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'ngrok-skip-browser-warning': 'true',
+            },
+        });
         const json = await response.json();
         const data = json.user;
         if (response.ok) {
@@ -181,7 +193,7 @@ function ChartPage({params}) {
             </div>
 
             {loading ? (
-                    <div className="mx-[16px] md:mx-[70px] py-[45px]">
+                    <div className="mx-[16px] md:mx-[70px] py-[85px]">
                         <div className="flex items-center justify-center">
                             <div className="spinner-border text-primary" role="status">
                                 <span className="visually-hidden">Loading...</span>
@@ -189,7 +201,7 @@ function ChartPage({params}) {
                         </div>
                     </div>
                 ) :
-                (<div className="mx-[16px] lg:mx-[70px] py-[18px] md:py-[45px]">
+                (<div className="mx-[16px] lg:mx-[70px] py-[18px] md:py-[85px]">
                         <div className="first-letter:uppercase lowercase poppins-font font-medium text-[13px] md:text-[24px]">
                             {chart.title}
                         </div>

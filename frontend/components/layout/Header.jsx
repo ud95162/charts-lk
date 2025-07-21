@@ -1,11 +1,12 @@
 "use client";
-import React, {useEffect, useState} from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from "next/image";
-import {usePathname, useRouter} from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import Login from "@/components/popups/Login";
 import Register from "@/components/popups/Register";
 import SearchBar from "@/components/home/SearchBar";
+import CategoryNavBar from "@/components/home/CategoryNavBar";
 
 function Header() {
     const pathName = usePathname();
@@ -59,6 +60,7 @@ function Header() {
                 setIsAuthenticated(e.detail.isAuthenticated);
                 setUser(e.detail.username || null);
                 setUserId(e.detail.userId || null);
+                setUserId(e.detail.userId || null);  // Add this line
             } else {
                 checkAuth();
             }
@@ -120,7 +122,11 @@ function Header() {
             setUserId(null);
 
             window.dispatchEvent(new CustomEvent('authStateChanged', {
-                detail: {isAuthenticated: false, username: null, userId: null}
+                detail: {
+                    isAuthenticated: false,
+                    username: null,
+                    userId: null
+                }
             }));
 
             router.push('/');
@@ -154,12 +160,11 @@ function Header() {
                         />
                     </div>
                     <div className="flex flex-row items-center gap-[24px] lg:gap-[54px]">
-                        <HeaderNav text="Home" path="/" isCurrent={pathName === "/"}/>
-                        <HeaderNav text="About" path="/about" isCurrent={pathName === "/about"}/>
-                        <HeaderNav text="Research" path="/research"
-                                   isCurrent={pathName === "/research"}/>
-                        <HeaderNav text="Contact" path="/contact"
-                                   isCurrent={pathName === "/contact"}/>
+                        <HeaderNav text="Home" path="/" isCurrent={pathName === "/"} />
+                        <HeaderNav text="About" path="/about" isCurrent={pathName === "/about"} />
+                        <HeaderNav text="Research" path="/research" isCurrent={pathName === "/research"} />
+                        <HeaderNav text="Contact" path="/contact" isCurrent={pathName === "/contact"} />
+                        <SearchBar/>
                     </div>
 
                     <div className="flex flex-row items-center md:gap-2 lg:gap-[48px]">
@@ -245,6 +250,12 @@ function Header() {
                         width={20}
                         onClick={toggleMobileMenu}
                     />
+                </div>
+
+                <div className=" bg-[#ffffff] w-full ">
+                    <div className=" md:flex justify-end  relative md:mx-[15px] lg:mx-[45px]   ">
+                        <CategoryNavBar />
+                    </div>
                 </div>
             </div>
 
@@ -378,6 +389,7 @@ function Header() {
                         )}
                     </div>
                 </div>
+
             </div>
 
             {/* Modal Overlay and Popups */}

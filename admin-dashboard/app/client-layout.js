@@ -1,4 +1,4 @@
-//app/client-layout.js
+//app/client-layout.jsx
 'use client';
 
 import React from "react";

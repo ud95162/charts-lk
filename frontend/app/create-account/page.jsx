@@ -60,7 +60,13 @@ function CreateAccount(props) {
 
     const fetchSubPlans = async () => {
         try {
-            const response = await fetch(`${baseUrl}/api/subscription/active`);
+            const response = await fetch(`${baseUrl}/api/subscription/active`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'ngrok-skip-browser-warning': 'true',
+                },
+            });
             const data = await response.json();
             console.log(data);
             setSubPlans(data);
@@ -174,6 +180,21 @@ function CreateAccount(props) {
                 return;
             }
 
+            const checkRes = await fetch(`${baseUrl}/api/users/validate-phone`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phoneNumber: formData.phoneNumber.trim() })
+            });
+
+            const checkResult = await checkRes.json();
+
+            if (!checkResult.success) {
+                setErrors({ phoneNumber: checkResult.message });
+                alert(checkResult.message);
+                setIsProcessing(false);
+                return;
+            }
+
             console.log("Creating subscription via backend API...");
 
             const finalFormData = {
@@ -220,6 +241,12 @@ function CreateAccount(props) {
                 }
 
             } else {
+                if(result.message === "User registered with free plan successfully."){
+                    console.log("User registered with free plan successfully.");
+                    toast.success("User registered with free plan successfully.");
+                    window.location.href = `/`;
+                    return;
+                }
                 throw new Error(result.message || 'Failed to create subscription');
             }
 
@@ -278,7 +305,7 @@ function CreateAccount(props) {
                             className="block text-[13px] font-regular text-black mb-[8px] poppins-font">
                             Name
                         </label>
-                        <div className="flex flex-row gap-1 md:gap-[24px] mb-[16px]">
+                        <div className="flex flex-row gap-1 md:gap-[24px] mb-[24px]">
                             <input
                                 type="text"
                                 placeholder="enter first name"
@@ -311,7 +338,7 @@ function CreateAccount(props) {
                             value={formData.phoneNumber}
                             onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
                             autoComplete="off"
-                            className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font mb-[16px] ${
+                            className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font mb-[24px] ${
                                 errors.phoneNumber ? 'focus:ring-red-500 ring-2 ring-red-500' : 'focus:ring-[var(--color-secondary)]'
                             }`}
                         />
@@ -326,7 +353,7 @@ function CreateAccount(props) {
                             value={formData.companyName}
                             onChange={(e) => handleInputChange('companyName', e.target.value)}
                             autoComplete="off"
-                            className="w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font focus:ring-[var(--color-secondary)] mb-[16px]"
+                            className="w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font focus:ring-[var(--color-secondary)] mb-[24px]"
                         />
 
                         <label
@@ -339,7 +366,7 @@ function CreateAccount(props) {
                             value={formData.address}
                             onChange={(e) => handleInputChange('address', e.target.value)}
                             autoComplete="off"
-                            className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font mb-[16px] ${
+                            className={`w-full px-[16px] py-[12px] bg-[#F2F8FF] border-0 rounded-[6px] text-[13px] text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 lato-font mb-[24px] ${
                                 errors.address ? 'focus:ring-red-500 ring-2 ring-red-500' : 'focus:ring-[var(--color-secondary)]'
                             }`}
                         />
@@ -431,18 +458,98 @@ function CreateAccount(props) {
                             className="block text-[13px] font-regular text-black mb-[12px] poppins-font">
                             Choose Your Subscription Plan
                         </div>
-                        <div className="flex flex-col gap-3 w-full mb-6">
+                        <div className="flex flex-col gap-2 w-full mb-4">
+                            {/* Free plan */}
+                            <div
+                                className={`relative p-2 border-2 rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg group ${
+                                    selectedPlan === null || selectedPlan?.plan === "free"
+                                        ? "border-green-400 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 shadow-lg"
+                                        : "border-green-300 bg-gradient-to-br from-green-25 to-emerald-25 hover:border-green-400 hover:shadow-md"
+                                }`}
+                                onClick={() => setSelectedPlan({plan: "free", amount: 0})}
+                            >
+                                {/* Free badge */}
+                                <div
+                                    className="absolute -top-2 left-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
+                                    ⚡ FREE TRIAL
+                                </div>
+
+                                {/* Checkmark */}
+                                {(selectedPlan === null || selectedPlan?.plan === "free") && (
+                                    <div
+                                        className="absolute -top-2 -right-2 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center shadow-md">
+                                        <svg className="w-3 h-3 text-white" fill="currentColor"
+                                             viewBox="0 0 20 20">
+                                            <path
+                                                fillRule="evenodd"
+                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                clipRule="evenodd"
+                                            />
+                                        </svg>
+                                    </div>
+                                )}
+
+                                {/* Plan header */}
+                                <div className="flex items-center justify-between mb-0.5 mt-1">
+                                    <div
+                                        className={`text-xs font-semibold capitalize px-2 py-0.5 rounded-full ${
+                                            selectedPlan === null || selectedPlan?.plan === "free"
+                                                ? "bg-green-500 text-white"
+                                                : "bg-green-100 text-green-700 group-hover:bg-green-200"
+                                        }`}
+                                    >
+                                        🎉 Free
+                                    </div>
+                                    <div
+                                        className={`text-[10px] uppercase tracking-wide font-medium ${
+                                            selectedPlan === null || selectedPlan?.plan === "free" ? "text-green-600" : "text-green-500"
+                                        }`}
+                                    >
+                                        Trial
+                                    </div>
+                                </div>
+
+                                {/* Price */}
+                                <div className="text-center mb-1">
+                                    <div
+                                        className={`text-base font-bold poppins-font ${
+                                            selectedPlan === null || selectedPlan?.plan === "free" ? "text-green-600" : "text-green-700"
+                                        }`}
+                                    >
+                                        Rs. 0.00
+                                    </div>
+                                    <div
+                                        className="text-[10px] text-green-600 mt-0.5 font-medium">for
+                                        7 days
+                                    </div>
+                                    <div className="text-[9px] text-green-500 mt-0.5">No credit card
+                                        required
+                                    </div>
+                                </div>
+
+                                {/* Selected label */}
+                                {(selectedPlan === null || selectedPlan?.plan === "free") && (
+                                    <div className="text-center mt-0.5">
+                                        <span
+                                            className="text-[10px] font-medium text-white bg-green-500 px-2 py-0.5 rounded-full shadow-sm">
+                                          ✓ Selected
+                                        </span>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Paid plans */}
                             {subsPlans.map((planObj) => (
                                 <div
                                     key={planObj.plan}
-                                    className={`relative p-3 border-2 rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-[1.02] hover:shadow-md group ${
+                                    className={`relative p-2 border-2 rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-[1.02] hover:shadow-md group ${
                                         selectedPlan === planObj
                                             ? "border-[var(--color-secondary)] bg-gradient-to-br from-blue-50 to-indigo-50 shadow"
                                             : "border-gray-200 bg-white hover:border-blue-300 hover:bg-gray-50"
                                     }`}
                                     onClick={() => setSelectedPlan(planObj)}
                                 >
-                                    {/* Selection indicator */}
+                                    {/* Checkmark */}
                                     {selectedPlan === planObj && (
                                         <div
                                             className="absolute -top-2 -right-2 w-5 h-5 bg-[var(--color-secondary)] rounded-full flex items-center justify-center">
@@ -458,7 +565,7 @@ function CreateAccount(props) {
                                     )}
 
                                     {/* Plan header */}
-                                    <div className="flex items-center justify-between mb-2">
+                                    <div className="flex items-center justify-between mb-1">
                                         <div
                                             className={`text-xs font-semibold capitalize px-2 py-0.5 rounded-full ${
                                                 selectedPlan === planObj
@@ -477,10 +584,10 @@ function CreateAccount(props) {
                                         </div>
                                     </div>
 
-                                    {/* Price display */}
-                                    <div className="text-center mb-2">
+                                    {/* Price */}
+                                    <div className="text-center mb-1">
                                         <div
-                                            className={`text-xl font-bold poppins-font ${
+                                            className={`text-base font-bold poppins-font ${
                                                 selectedPlan === planObj ? "text-[var(--color-secondary)]" : "text-gray-800"
                                             }`}
                                         >
@@ -492,23 +599,23 @@ function CreateAccount(props) {
                                                 : planObj.plan === "yearly"
                                                     ? "per year"
                                                     : planObj.plan === "quarterly"
-                                                        ? "per quarter" : "per week"}
+                                                        ? "per quarter"
+                                                        : "per week"}
                                         </div>
                                     </div>
 
-                                    {/* Selection status */}
+                                    {/* Selected label */}
                                     {selectedPlan === planObj && (
-                                        <div className="text-center">
-                                          <span
-                                              className="text-[10px] font-medium text-[var(--color-secondary)] bg-blue-100 px-2 py-0.5 rounded-full">
-                                            ✓ Selected
-                                          </span>
+                                        <div className="text-center mt-0.5">
+          <span
+              className="text-[10px] font-medium text-[var(--color-secondary)] bg-blue-100 px-2 py-0.5 rounded-full">
+            ✓ Selected
+          </span>
                                         </div>
                                     )}
                                 </div>
                             ))}
                         </div>
-
                         <div
                             className={`primary-button-full ${isProcessing ? 'opacity-50 cursor-not-allowed' : ''}`}
                             onClick={handleSubmit}

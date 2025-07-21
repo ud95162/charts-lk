@@ -13,7 +13,6 @@ function Profile({params}) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [subsPlans, setSubsPlans] = useState([]);
-    const [showPlanModal, setShowPlanModal] = useState(false);
     const [selectedPlan, setSelectedPlan] = useState(null);
     const [isProcessing, setIsProcessing] = useState(false);
     const [showCancelModal, setShowCancelModal] = useState(false);
@@ -21,7 +20,14 @@ function Profile({params}) {
 
     const fetchUser = async () => {
         try {
-            const response = await fetch(`${baseUrl}/api/users/${userId}`);
+            const response = await fetch(`${baseUrl}/api/users/${userId}`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'ngrok-skip-browser-warning': 'true',
+                    },
+                });
             const data = await response.json();
             if (response.ok) {
                 const user = data.user;
@@ -41,7 +47,13 @@ function Profile({params}) {
 
     const fetchSubsPlans = async () => {
         try {
-            const response = await fetch(`${baseUrl}/api/subscription/active`);
+            const response = await fetch(`${baseUrl}/api/subscription/active`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'ngrok-skip-browser-warning': 'true',
+                },
+            });
             const data = await response.json();
             setSubsPlans(data);
         } catch (error) {
@@ -55,82 +67,6 @@ function Profile({params}) {
             fetchSubsPlans();
         }
     }, [userId]);
-
-    const handleChangePlan = async () => {
-        if (!selectedPlan || isProcessing) return;
-
-        setIsProcessing(true);
-        try {
-            const response = await fetch(`${baseUrl}/api/subscription/change`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    userId: userId,
-                    newPlan: selectedPlan,
-                })
-            });
-
-            const result = await response.json();
-
-            if (result.success && result.paymentData) {
-                window.payhere.onCompleted = async function (orderId) {
-                    console.log("✅ Payment completed. OrderID:", orderId);
-
-                    try {
-                        const updateResponse = await fetch(`${baseUrl}/api/users/${userId}/subscription`, {
-                            method: 'PUT',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
-                            body: JSON.stringify({
-                                subsPlan: selectedPlan.plan,
-                                subscribed: true
-                            })
-                        });
-
-                        if (updateResponse.ok) {
-                            toast.success("Subscription plan changed successfully!");
-                            setShowPlanModal(false);
-                            setSelectedPlan(null);
-                            fetchUser();
-                        } else {
-                            toast.error("Payment succeeded, but failed to update subscription");
-                        }
-                    } catch (error) {
-                        console.error("Error updating subscription:", error);
-                        toast.error("Payment succeeded, but failed to update subscription");
-                    }
-                    setIsProcessing(false);
-                };
-
-                window.payhere.onDismissed = function () {
-                    console.log("❌ Payment dismissed");
-                    setIsProcessing(false);
-                    toast.error("Payment was cancelled");
-                };
-
-                window.payhere.onError = function (error) {
-                    console.log("💥 Payment error:", error);
-                    setIsProcessing(false);
-                    toast.error("Payment failed: " + error);
-                };
-
-                if (window.payhere) {
-                    window.payhere.startPayment(result.paymentData);
-                } else {
-                    throw new Error('PayHere SDK not loaded');
-                }
-            } else {
-                throw new Error(result.message || 'Failed to process plan change');
-            }
-        } catch (error) {
-            console.error("Error changing plan:", error);
-            toast.error("Error changing subscription plan");
-            setIsProcessing(false);
-        }
-    };
 
     const handleCancelSubscription = async () => {
         if (isProcessing) return;
@@ -282,7 +218,7 @@ function Profile({params}) {
 
     if (loading) {
         return (
-            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
+            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[85px]">
                 <div className="flex justify-center items-center min-h-[50vh]">
                     <div
                         className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--color-secondary)]"></div>
@@ -293,7 +229,7 @@ function Profile({params}) {
 
     if (!user) {
         return (
-            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
+            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[85px]">
                 <div className="flex justify-center items-center min-h-[50vh]">
                     <div className="text-center">
                         <h2 className="text-xl font-semibold text-gray-800 mb-2 poppins-font">User
@@ -308,7 +244,7 @@ function Profile({params}) {
 
     return (
         <>
-            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[32px]">
+            <div className="mx-[16px] lg:mx-[24px] xl:mx-[64px] py-[85px]">
 
                 {/* Fixed bottom ticker */}
                 <div style={{
@@ -428,49 +364,167 @@ function Profile({params}) {
                             Current Subscription
                         </div>
 
-                        {/* Current Plan Display */}
-                        <div className="p-4 bg-[#F2F8FF] rounded-[6px] mb-[10px]">
-                            {user.subscribed === 1 && (
-                                <div className="flex justify-between items-center mb-2">
-                                <span
-                                    className="text-[13px] font-medium text-gray-700 poppins-font">Plan:</span>
-                                    <span
-                                        className={`px-2 py-1 rounded-full text-[11px] font-medium capitalize bg-[var(--color-secondary)] text-white`}>
-                                    {user.subsPlan || 'No active plan'}
-                                </span>
-                                </div>
-                            )}
-
-                            <div className="flex justify-between items-center mb-2">
-                                <span
-                                    className="text-[13px] font-medium text-gray-700 poppins-font">Status:</span>
-                                <span className={`px-2 py-1 rounded-full text-[11px] font-medium ${
-                                    user.subscribed
-                                        ? 'bg-green-100 text-green-700'
-                                        : 'bg-red-100 text-red-700'
-                                }`}>
-                                    {user.subscribed ? 'Active' : 'Inactive'}
-                                </span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                                <span
-                                    className="text-[13px] font-medium text-gray-700 poppins-font">Member since:</span>
-                                <span
-                                    className="text-[11px] text-gray-600 lato-font">{formatDate(user.createdAt)}</span>
-                            </div>
-                        </div>
-
-                        {/* Action Buttons */}
-                        <div className="flex flex-col gap-3 mb-[24px]">
-                            {user.cancelled === 0 && (
+                        {(user.subsPlan === 'weekly' && !user.subscribed) ? (
                                 <div
-                                    className="poppins-font w-full bg-red-600 text-white py-[12px] px-[16px] rounded-[6px] text-center text-[14px] font-medium cursor-pointer hover:bg-red-700 transition-colors duration-200"
-                                    onClick={() => setShowCancelModal(true)}
-                                >
-                                    Cancel Subscription
+                                    className="p-3 bg-orange-50 border border-orange-200 rounded-[6px] mb-[10px]">
+                                    <div className="flex items-center gap-2">
+                                        <svg className="w-4 h-4 text-orange-500" fill="currentColor"
+                                             viewBox="0 0 20 20">
+                                            <path fillRule="evenodd"
+                                                  d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                                  clipRule="evenodd"/>
+                                        </svg>
+                                        <span
+                                            className="text-[13px] font-medium text-orange-700 poppins-font">
+                                        Your free trial has ended
+                                    </span>
+                                    </div>
+                                    <p className="text-[12px] text-orange-600 mt-1 poppins-font">
+                                        Subscribe to continue enjoying our premium features
+                                    </p>
                                 </div>
-                            )}
-                        </div>
+                            ) :
+                            (<>
+                                <div className="p-4 bg-[#F2F8FF] rounded-[6px] mb-[10px]">
+                                    {user.subscribed === 1 && (
+                                        <div className="flex justify-between items-center mb-2">
+                                    <span
+                                        className="text-[13px] font-medium text-gray-700 poppins-font">Plan:</span>
+                                            <span
+                                                className={`px-2 py-1 rounded-full text-[11px] font-medium capitalize bg-[var(--color-secondary)] text-white`}>
+                                                {user.subsPlan === 'weekly' ? 'Free' : user.subsPlan || 'No active plan'}
+                                            </span>
+                                        </div>
+                                    )}
+                                    <div className="flex justify-between items-center mb-2">
+                                        <span
+                                            className="text-[13px] font-medium text-gray-700 poppins-font">Status:</span>
+                                        <span
+                                            className={`px-2 py-1 rounded-full text-[11px] font-medium ${
+                                                user.subscribed
+                                                    ? 'bg-green-100 text-green-700'
+                                                    : 'bg-red-100 text-red-700'
+                                            }`}>
+                                        {user.subscribed ? 'Active' : 'Inactive'}
+                                        </span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                        <span
+                                            className="text-[13px] font-medium text-gray-700 poppins-font">Member since:</span>
+                                        <span
+                                            className="text-[11px] text-gray-600 lato-font">{formatDate(user.createdAt)}</span>
+                                    </div>
+                                </div>
+
+                                {(user.subsPlan === 'weekly' && user.subscribed) ? (
+                                    <>
+                                        <div
+                                            className="block text-[13px] font-regular text-black mb-[12px] poppins-font">
+                                            Choose Your Subscription Plan
+                                        </div>
+                                        <div className="flex flex-col gap-3 w-full mb-6">
+                                            {subsPlans.map((planObj) => (
+                                                <div
+                                                    key={planObj.plan}
+                                                    className={`relative p-3 border-2 rounded-xl cursor-pointer transition-all duration-300 transform hover:scale-[1.02] hover:shadow-md group ${
+                                                        selectedPlan === planObj
+                                                            ? "border-[var(--color-secondary)] bg-gradient-to-br from-blue-50 to-indigo-50 shadow"
+                                                            : "border-gray-200 bg-white hover:border-blue-300 hover:bg-gray-50"
+                                                    }`}
+                                                    onClick={() => setSelectedPlan(planObj)}
+                                                >
+                                                    {/* Selection indicator */}
+                                                    {selectedPlan === planObj && (
+                                                        <div
+                                                            className="absolute -top-2 -right-2 w-5 h-5 bg-[var(--color-secondary)] rounded-full flex items-center justify-center">
+                                                            <svg className="w-3 h-3 text-white"
+                                                                 fill="currentColor"
+                                                                 viewBox="0 0 20 20">
+                                                                <path
+                                                                    fillRule="evenodd"
+                                                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                                                    clipRule="evenodd"
+                                                                />
+                                                            </svg>
+                                                        </div>
+                                                    )}
+
+                                                    {/* Plan header */}
+                                                    <div
+                                                        className="flex items-center justify-between mb-2">
+                                                        <div
+                                                            className={`text-xs font-semibold capitalize px-2 py-0.5 rounded-full ${
+                                                                selectedPlan === planObj
+                                                                    ? "bg-[var(--color-secondary)] text-white"
+                                                                    : "bg-gray-100 text-gray-700 group-hover:bg-blue-100 group-hover:text-blue-700"
+                                                            }`}
+                                                        >
+                                                            {planObj.plan}
+                                                        </div>
+                                                        <div
+                                                            className={`text-[10px] uppercase tracking-wide font-medium ${
+                                                                selectedPlan === planObj ? "text-blue-600" : "text-gray-500"
+                                                            }`}
+                                                        >
+                                                            Plan
+                                                        </div>
+                                                    </div>
+
+                                                    {/* Price display */}
+                                                    <div className="text-center mb-2">
+                                                        <div
+                                                            className={`text-xl font-bold poppins-font ${
+                                                                selectedPlan === planObj ? "text-[var(--color-secondary)]" : "text-gray-800"
+                                                            }`}
+                                                        >
+                                                            Rs. {planObj.amount.toFixed(2)}
+                                                        </div>
+                                                        <div
+                                                            className="text-[10px] text-gray-500 mt-0.5">
+                                                            {planObj.plan === "monthly"
+                                                                ? "per month"
+                                                                : planObj.plan === "yearly"
+                                                                    ? "per year"
+                                                                    : "per quarter"}
+                                                        </div>
+                                                    </div>
+
+                                                    {/* Selection status */}
+                                                    {selectedPlan === planObj && (
+                                                        <div className="text-center">
+                                          <span
+                                              className="text-[10px] font-medium text-[var(--color-secondary)] bg-blue-100 px-2 py-0.5 rounded-full">
+                                            ✓ Selected
+                                          </span>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <div
+                                            className={`primary-button-full cursor-pointer ${isProcessing ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                            onClick={handleSubmit}
+                                        >
+                                            {isProcessing ? 'Processing...' : 'Subscribe'}
+                                        </div>
+                                    </>
+
+                                ) : (
+                                    <div className="flex flex-col gap-3 mb-[24px]">
+                                        {user.cancelled === 0 && (
+                                            <div
+                                                className="poppins-font w-full bg-red-600 text-white py-[12px] px-[16px] rounded-[6px] text-center text-[14px] font-medium cursor-pointer hover:bg-red-700 transition-colors duration-200"
+                                                onClick={() => setShowCancelModal(true)}
+                                            >
+                                                Cancel Subscription
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+
+                            </>)}
+                        {/* Action Buttons */}
+
 
                         {user.subscribed === 0 && (
                             <>

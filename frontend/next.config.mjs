@@ -19,8 +19,16 @@ const nextConfig = {
                 hostname: 'charts.lk',
                 pathname: '/uploads/**',
             },
+            {
+                protocol: 'https',
+                hostname: 'firebasestorage.googleapis.com',
+                pathname: '/v0/**',
+            },
+
         ],
     },
+    allowedDevOrigins: ['f4c4946e7a4a.ngrok-free.app'], // or whatever your ngrok URL is
+
 };
 
 export default nextConfig;

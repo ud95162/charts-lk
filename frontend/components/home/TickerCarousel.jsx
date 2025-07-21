@@ -8,7 +8,13 @@ function TickerCarousel() {
     useEffect(() => {
         const fetchTickers = async () => {
             try {
-                const response = await fetch(`${baseUrl}/api/tickers`);
+                const response = await fetch(`${baseUrl}/api/tickers`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'ngrok-skip-browser-warning': 'true',
+                    },
+                });
                 const data = await response.json();
                 if (response.ok) {
                     setTickers(data);
