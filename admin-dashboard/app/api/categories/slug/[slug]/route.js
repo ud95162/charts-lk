@@ -1,6 +1,7 @@
 import db from "@/lib/db";
 import {handleOptions, withCors} from "@/lib/cors";
 
+
 export async function OPTIONS() {
     return handleOptions();
 }

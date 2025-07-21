@@ -99,6 +99,35 @@ CREATE TABLE pending_users (
 
 CREATE INDEX idx_renewAt ON user (renewAt);
 
+INSERT INTO subscriptions (amount, plan)
+VALUES
+    (1800.00, 'monthly'),
+    (5000.00, 'quarterly'),
+    (18000.00, 'yearly');
+
+INSERT INTO categories (id, slug, name, category_order, active)
+VALUES
+    (1, 'stock-market', 'Stock Market', 1, true),
+    (2, 'bank-&-finance', 'Bank & Finance', 2, true),
+    (3, 'interest-rates', 'Interest Rates', 3, true),
+    (4, 'exchange-rate', 'Exchange Rate', 4, true),
+    (5, 'economics', 'Economics', 5, true),
+    (6, 'social', 'Social', 6, true),
+    (7, 'energy', 'Energy', 7, true),
+    (8, 'tourism', 'Travel & Tourism', 8, true),
+    (9, 'construction', 'Construction', 9, true),
+    (10, 'health', 'Health', 10, true),
+    (11, 'other', 'Other', 11, true),
+    (12, 'global-indexes', 'Global Indexes', 12, true),
+    (13, 'political', 'Political', 13, true),
+    (14, 'covid-19', 'COVID19', 14, true),
+    (15, 'opinion-polls', 'Opinion polls', 15, true),
+    (16, 'international', 'International', 16, true),
+    (17, 'imf-and-sri-lanka', 'IMF & Sri Lanka', 0, true);
+
+
+UPDATE categories SET id = 0 WHERE id = 17;
+
 
 SET GLOBAL event_scheduler = ON;
 
@@ -170,7 +199,7 @@ VALUES
     (18000.00, 'yearly');
 
 
--- SET GLOBAL event_scheduler = ON;
+SET GLOBAL event_scheduler = ON;
 --
 -- CREATE EVENT IF NOT EXISTS auto_unsubscribe_expired_users
 -- ON SCHEDULE EVERY 1 MINUTE

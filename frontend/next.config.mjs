@@ -26,6 +26,11 @@ const nextConfig = {
                 pathname: '/uploads/**',
             },
             {
+                protocol: 'http',
+                hostname: '93.127.172.148',
+                pathname: '/uploads/**',
+            },
+            {
                 protocol: 'https',
                 hostname: 'firebasestorage.googleapis.com',
                 pathname: '/v0/**',
@@ -37,6 +42,8 @@ const nextConfig = {
             },
         ],
     },
+    allowedDevOrigins: ['*.*'], // or whatever your ngrok URL is
+
 };
 
 export default nextConfig;
