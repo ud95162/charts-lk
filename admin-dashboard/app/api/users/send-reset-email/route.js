@@ -22,7 +22,7 @@ function getPasswordResetEmailTemplate(resetUrl) {
     <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
         <!-- Header -->
         <div style="background: #031422; padding: 40px 30px; text-align: center; color: white;">
-            <img src="/logo.png" alt="Company Logo" style="max-width: 150px; height: auto; margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto;">
+            <img src={"https://charts.lk/assets/chartslk-logo-dark.svg" || "https://charts.lk/uploads/chartslk-logo-dark.svg" || "/logo.png"} alt="Company Logo" style="max-width: 150px; height: auto; margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto;">
             <h1 style="margin: 0; font-size: 28px; font-weight: 300; font-family: 'Poppins', Arial, sans-serif;">🔐 Password Reset</h1>
         </div>
         

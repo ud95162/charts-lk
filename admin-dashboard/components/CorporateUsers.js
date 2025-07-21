@@ -252,7 +252,7 @@ const CorporateUsers = () => {
             </div>
 
             {/* Charts Table */}
-            <div className="charts-card overflow-hidden">
+            <div className="charts-card overflow-scroll">
                 {loading ? (
                     <div className="flex justify-center items-center py-12">
                         <div className="charts-spinner"></div>

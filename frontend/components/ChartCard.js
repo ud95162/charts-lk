@@ -15,7 +15,7 @@ function ChartCard({chart}) {
             <div className="capitalize pl-4 poppins-font font-medium text-[12px] md:text-[16px] text-[var(--color-secondary)] break-words mb-[14px] md:mb-[16px]">
                 {chart.category}
             </div>
-            <div className="w-fit h-fit bg-[var(--footer-bottom-background)]">
+            <div className="w-fit h-fit bg-[var(--footer-bottom-background)] cursor-pointer"  onClick={() => router.push(`/chart/${chart.id}`)}>
                 <Image
                     src={chart.imageURL}
                     alt={chart.title}
@@ -26,7 +26,7 @@ function ChartCard({chart}) {
             </div>
 
 
-            <div className="mt-[16px] md:mt-[24px] lato-font font-regular text-[12px] leading-[24px] md:text-[16px] md:leading-[26px] mb-[16px] text-[#484848]">
+            <div className="mt-[16px] md:mt-[24px] lato-font font-regular text-[12px] leading-[24px] md:text-[16px] md:leading-[26px] mb-[16px] text-[#484848] cursor-pointer"  onClick={() => router.push(`/chart/${chart.id}`)}>
                 {chart.title}
             </div>
             <div className="flex flex-row justify-between items-end">

@@ -1,11 +1,9 @@
 "use client"
 import TickerCarousel from "@/components/home/TickerCarousel";
 import React, {useEffect, useRef, useState} from "react";
-import SearchBar from "@/components/home/SearchBar";
 import Image from "next/image";
 import ChartCard from "@/components/ChartCard";
 import {useRouter} from "next/navigation";
-import CategoryNavBar from "@/components/home/CategoryNavBar";
 
 export default function Home() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
@@ -18,49 +16,6 @@ export default function Home() {
 
   const chartDisplayRef = useRef(null);
 
-  // const fetchLatestChart = async () => {
-  //   try {
-  //     console.log("Fetching latest chart...");
-  //     const res = await fetch(`${baseUrl}/api/charts/encrypted?page=1&limit=10`);
-  //     // const data = await response.json();
-  //     // console.log(data);
-  //     // const chartsData = data.data;
-  //     // if (response.ok) {
-  //     //   setCharts(chartsData);
-  //     //   setLatestCharts(chartsData.slice(0, 4));
-  //     // } else {
-  //     //   console.error("Failed to fetch latest chart");
-  //     // }
-  //     const text = await res.text();
-  //     console.log(text)
-  //     try {
-  //       const data = JSON.parse(text);
-  //       console.log("✅ Parsed JSON:", data);
-  //
-  //       const chartsData = data.data;
-  //       setCharts(chartsData);
-  //       setLatestCharts(chartsData.slice(0, 4));
-  //
-  //     }
-  //     catch (e) {
-  //       console.error("❌ Not valid JSON. Response was:");
-  //       console.error(text); // This will show you the HTML or error message
-  //     }
-  //     if (!res.ok) {
-  //       const errText = await res.text();
-  //       console.log(errText);
-  //       console.error('Bad response:', res.status, errText);
-  //       return;
-  //     }
-  //     else{
-  //       console.log("res.json(): ", await res.json());
-  //     }
-  //   } catch (error) {
-  //     console.error("Error fetching charts:", error);
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
 
   // Enhanced fetchLatestChart with comprehensive debugging
   const fetchLatestChart = async () => {
@@ -189,7 +144,7 @@ export default function Home() {
                 onClick={() => handleChartSelect(chart)}
             />
           </div>
-          <div className="lato-font font-regular text-[12px] md:text-[16px] mt-3 leading-[24px] md:leading-[26px]">
+          <div className="lato-font font-regular text-[12px] md:text-[16px] mt-3 leading-[24px] md:leading-[26px] cursor-pointer" onClick={() => handleChartSelect(chart)}>
             {chart.title}
           </div>
         </div>
@@ -221,7 +176,7 @@ export default function Home() {
             </div>
         ) : currentChart?.imageURL ? (
             <div ref={chartDisplayRef} className="flex flex-col lg:flex-row mx-[16px] md:mx-[45px] gap-[48px] items-start mt-30">
-              <div className="hidden md:block flex-shrink-0">
+              <div className="hidden md:block flex-shrink-0" onClick={() => router.push(`/chart/${currentChart.id}`)}>
                 <Image
                     src={currentChart.imageURL}
                     alt={currentChart.title}
@@ -234,12 +189,12 @@ export default function Home() {
                 <div className="capitalize poppins-font font-medium text-[12px] pl-2 md:pl-0 md:text-[16px] text-[var(--color-secondary)] break-words">
                   {currentChart.category}
                 </div>
-                <div className="poppins-font font-medium text-[12px] md:text-[24px] mt-[12px] md:mt-3 break-words leading-tight">
+                <div className="poppins-font font-medium text-[12px] md:text-[24px] mt-[12px] md:mt-3 break-words leading-tight cursor-pointer" onClick={() => router.push(`/chart/${currentChart.id}`)}>
                   {currentChart.title}
                 </div>
 
                         {/* Mobile Image */}
-                        <div className="block md:hidden flex-shrink-0 my-[16px] md:my-0">
+                        <div className="block md:hidden flex-shrink-0 my-[16px] md:my-0 cursor-pointer" onClick={() => router.push(`/chart/${currentChart.id}`)}>
                             <Image
                                 src={currentChart.imageURL}
                                 alt={currentChart.title}
@@ -250,7 +205,7 @@ export default function Home() {
                             />
                         </div>
 
-                        <div className="mt-0 md:mt-5 lg:mt-12 lato-font font-regular text-[10px] md:text-[16px] break-words leading-[18px] md:leading-[26px] overflow-hidden">
+                        <div className="mt-0 md:mt-5 lg:mt-12 lato-font font-regular text-[10px] md:text-[16px] break-words leading-[18px] md:leading-[26px] overflow-hidden cursor-pointer" onClick={() => router.push(`/chart/${currentChart.id}`)}>
                             {currentChart.smallDescription}
                         </div>
 
