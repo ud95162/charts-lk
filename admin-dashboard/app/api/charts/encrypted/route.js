@@ -14,19 +14,19 @@ export async function GET(request) {
         const search = url.searchParams.get("search") || "";
 
         let countQuery = `SELECT COUNT(*) as total FROM charts`;
-        let dataQuery = `SELECT * FROM charts`;
+        let dataQuery = `SELECT charts.catId,charts.id,charts.description,charts.title,charts.smallDescription,charts.imageURL,charts.thumbURL,charts.createdAt,charts.category, categories.slug FROM charts left join categories on charts.catId= categories.id`;
         const countValues = [];
         const dataValues = [];
 
         if (search.trim()) {
-            countQuery += ` WHERE title LIKE ?`;
-            dataQuery += ` WHERE title LIKE ?`;
+            countQuery += ` WHERE charts.title LIKE ?`;
+            dataQuery += ` WHERE charts.title LIKE ?`;
             countValues.push(`%${search}%`);
             dataValues.push(`%${search}%`);
         }
 
         // DESCENDING order
-        dataQuery += ` ORDER BY createdAt DESC LIMIT ${limit} OFFSET ${offset}`;
+        dataQuery += ` ORDER BY charts.createdAt DESC LIMIT ${limit} OFFSET ${offset}`;
 
         const countResult = await db.executeQuery({
             query: countQuery,

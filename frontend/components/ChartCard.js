@@ -12,7 +12,7 @@ function ChartCard({chart}) {
 
     return (
         <div className="mx-auto w-[289px] md:w-[360px] mb-10">
-            <div className="capitalize pl-4 poppins-font font-medium text-[12px] md:text-[16px] text-[var(--color-secondary)] break-words mb-[14px] md:mb-[16px]">
+            <div className="capitalize pl-4 poppins-font font-medium text-[12px] md:text-[16px] text-[var(--color-secondary)] break-words mb-[14px] md:mb-[16px] cursor-pointer" onClick={()=>router.push(`/category/${chart.slug}`)}>
                 {chart.category}
             </div>
             <div className="w-fit h-fit bg-[var(--footer-bottom-background)] cursor-pointer"  onClick={() => router.push(`/chart/${chart.id}`)}>

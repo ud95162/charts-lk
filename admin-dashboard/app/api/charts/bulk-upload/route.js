@@ -3,7 +3,7 @@ import db from "@/lib/db";
 
 export async function POST() {
     try {
-        const response = await fetch("https://api-charts.web.app/charts/all/0/100", {
+        const response = await fetch("https://api-charts.web.app/charts/all/0/4000", {
             timeout: 10000
         });
 
@@ -15,7 +15,7 @@ export async function POST() {
 
         for (const chart of charts) {
             await db.executeQuery({
-                query: `INSERT INTO charts (catId, category, title, smallDescription, description, isPremium, imageURL, thumbURL) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+                query: `INSERT INTO charts (catId, category, title, smallDescription, description, isPremium, imageURL, thumbURL,createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?,?)`,
                 values: [
                     chart.catId || 0,
                     chart.category || '',
@@ -25,6 +25,8 @@ export async function POST() {
                     chart.isPremium ? 1 : 0,
                     convertFirebaseUrlToCustom(chart.imageURL),
                     convertFirebaseUrlToCustom(chart.thumbURL),
+                    new Date(chart.createdTimeStamp), // Convert ISO string to Date object
+
                 ]
             });
         }

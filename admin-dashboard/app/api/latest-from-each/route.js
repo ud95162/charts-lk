@@ -16,7 +16,7 @@ export async function GET() {
 
         for (const category of categories) {
             const chartsInCategory = await db.executeQuery({
-                query: `SELECT * FROM charts WHERE catId = ? ORDER BY createdAt DESC LIMIT 1`,
+                query: `SELECT charts.catId,charts.id,charts.description,charts.title,charts.smallDescription,charts.imageURL,charts.thumbURL,charts.createdAt,charts.category, categories.slug FROM charts left join categories on charts.catId= categories.id  WHERE charts.catId = ? ORDER BY charts.createdAt DESC LIMIT 1`,
                 values: [category.id]
             });
 
